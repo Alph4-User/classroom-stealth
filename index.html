@@ -1,0 +1,223 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>摸鱼事务所 · 金钟课堂</title>
+<style>
+*{box-sizing:border-box;user-select:none}body{margin:0;background:repeating-linear-gradient(135deg,#181c32 0 10px,#1b2037 10px 12px);color:#fff3d6;font:bold 15px system-ui;display:grid;place-items:center;min-height:100dvh}main{width:min(96vw,1080px,143vh);padding:14px 0}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:9px}h1{font-size:clamp(20px,3vw,31px);margin:0;letter-spacing:2px}b{color:#ffd274}small{font: bold 13px monospace;color:#aeb9d9}section{display:grid;grid-template-columns:1fr 245px;gap:15px;margin:14px 0}article,aside{border:3px solid #101427;box-shadow:0 5px #0d1121;background:#2b3451;border-radius:8px;overflow:hidden}article{position:relative;align-self:center}canvas{width:100%;display:block;image-rendering:pixelated;cursor:pointer;touch-action:manipulation}aside{padding:15px;display:flex;flex-direction:column;justify-content:space-evenly;gap:10px}button{font:inherit;cursor:pointer;border:2px solid #16182d;border-radius:6px;color:#24243b;background:#ffd17b;padding:10px;box-shadow:0 3px #14182e;touch-action:none}button:active,.active{transform:translateY(3px);box-shadow:none;filter:brightness(1.15)}button:disabled{background:#83dbb1}i{display:block;background:#181f36;height:9px;margin-top:7px}em{display:block;height:100%;background:#72dfb1}#risk{background:#fd8075}#info{background:#181f36;padding:10px;font-size:14px;line-height:1.7;color:#8deac8}footer{font-size:13px;color:#c1cbe3}#end{position:absolute;inset:0;background:#10132bd9;text-align:center;padding-top:16%}#time{font:bold 26px monospace}header button{padding:6px 12px} @media(max-width:760px){section{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;padding:10px}#info,aside>div:first-child{grid-column:span 2}footer{flex-wrap:wrap}small{font-size:11px}}
+#pad{display:flex;gap:4px;grid-column:1/-1}#pad button{flex:1;background:#bcb0ff;padding:9px 0}canvas{cursor:default}</style>
+<main><header><div><small>HKU / ADMIRALTY　香港大学 · 金钟校区</small><h1>摸鱼事务所 <b>课堂篇</b></h1></div><b id=time>01:00</b><button hidden id=prev>‹ 1</button><button id=swap>第二关 ›</button><button id=pause>暂停</button></header>
+<section><article><canvas width=480 height=320 id=c></canvas><div hidden id=end><h1 id=result></h1><p id=summary></p><button onclick="location.reload()">再来一局 ↻</button></div></article>
+<aside><div><b id=level>LEVEL 01　｜　MSMK7025</b></div>
+<div><div class=line>警觉值<span id=percent></span></div><i><em id=risk></em></i></div>
+<div id=roll hidden style="background:#493554;color:#ffdb88;padding:7px;font-size:13px"></div><div id=info></div>
+<div><div class=line><span id=food>偷吃菠萝包</span> <small id=a></small></div><i><em id=aa></em></i></div>
+<button id=eat>按住偷吃　 E</button>
+<div><div class=line><span id=game>偷偷打游戏</span> <small id=b></small></div><i><em id=bb></em></i></div>
+<button id=play style="background-color:#97caff">按住开黑　 G</button>
+<div id=pad><button>←</button><button>↑</button><button>↓</button><button>→</button></div></aside></section>
+<footer><span id=tips>WASD / 方向键移动 · 从桌端绕行 · 松手装听课 · 柱后安全，打游戏仅限座位</span> <span>首次操作开始计时　/　P 暂停</span></footer></main>
+<script>
+const $=id=>document.getElementById(id),g=$('c').getContext('2d'),D='#29243c',W='#fff3cf',M='#76ebbe',Y='#ffce55',R='#ff7664'
+function r(x,y,w,h,k){g.fillStyle=k;g.fillRect(Math.round(x),Math.round(y),w,h)}
+function label(s,x,y,k=W,n=8){g.font='bold '+n+'px monospace';g.textAlign='center';g.fillStyle=k;g.fillText(s,x,y)}
+function box(x,y,w,h,k){r(x,y,w,h,D);r(x+1,y+1,w-2,h-2,k)}
+let t=0,risk=0,p=[0,0],goal=[9,14],held=-1,start=false,paused=false,over=false,x=202,y=175,last=0
+const seats=[],colors=['#ed8975','#8faddb','#64a59d','#daa55b','#aa88bb','#f3ddaf']
+for(let j=0;j<5;j++)for(let side of [-1,1])for(let i=0;i<5;i++)seats.push([240+side*(38+i*36),107+j*34-Math.max(0,i-1)*3])
+function person(x,y,i,front=false){
+let hair=[D,'#653d3b','#443043','#965741','#332b42'][i%5],shirt=i===99?Y:colors[i%6]
+r(x-8,y-2,17,4,'#38263c66');box(x-6,y-8,13,9,shirt);r(x-3,y-6,7,2,i===99?'#fff7af':'#ffffff55')
+box(x-7,y-19,15,13,hair);r(x-5,y-20,11,3,hair);r(x-4,y-18,6,2,'#ffffff27');r(x-7,y-11,2,3,'#ffbf91');r(x+6,y-11,2,3,'#ffbf91')
+if(front){r(x-5,y-14,11,7,'#ffd09f');for(let a of [-3,3])r(x+a,y-13,2,3,D);r(x,y-9,2,1,'#b95449')}
+else if(i%3===1)box(x-3,y-12,7,8,hair)
+if(i===99){r(x-8,y-16,17,3,Y);r(x-8,y-14,3,5,Y);r(x+6,y-14,3,5,Y)}
+}
+const third=location.hash==='#3',hard=third||location.hash==='#2',limit=third?70:60
+let got=false,pickedAt=-10
+const bread={x:130,y:237,reach:24}
+function pickup(){
+ if(!hard||got||Math.abs(x-bread.x)>bread.reach||y<bread.y-44||y>bread.y+13)return
+ got=true
+ pickedAt=t
+ $('food').textContent='已取包 · 随处按 E'
+}
+onhashchange=()=>location.reload()
+$('swap').onclick=()=>location.hash=third?'2':hard?'3':'2'
+$('prev').onclick=()=>location.hash='1'
+$('prev').hidden=!hard||third
+if(hard){
+ goal=[8,10]
+ $('swap').textContent=third?'‹ 第二关':'第三关 ›'
+ $('level').textContent='LEVEL 02 ｜ MSMK7025'
+ $('food').textContent='A 取包 · 随处偷吃'
+ $('game').textContent='B 组队开黑'
+ $('tips').textContent='方向键 / WASD · 左后排 A 自动取包 → 随处按 E · 右侧 B 按 G · 避开 TA 红圈'
+}
+let signed=false,answer=0
+const calling=()=>third&&!signed&&t>=limit-40
+const secondHalf=()=>third&&p[1]>=6
+const home=()=>Math.abs(x-202)<=15&&Math.abs(y-175)<=8
+if(third){
+ goal=[8,12]
+ $('level').textContent='LEVEL 03 ｜ 突击点名'
+ $('game').textContent='B → C 换座开黑'
+ $('roll').hidden=false
+ $('tips').textContent='WASD 移动 · A 取包后随处按 E · B 和 C 各按 G 玩 6 秒 · 点名时回到 ★ 松手停留 2 秒'
+}
+const patrol=()=>84+Math.abs(154-(t*(third?43:32))%308)
+const atB=()=>secondHalf()?Math.abs(x-202)<=14&&Math.abs(y-209)<=7:Math.abs(x-278)<=14&&Math.abs(y-141)<=7
+const allowed=i=>hard?(i?atB():got):!i||seated()
+function watch(z){return z<5?0:z<6.5?1:2}
+function state(){
+if(hard){
+ let d=Math.hypot(x-240,y-patrol()),z=t%(third?6:7)
+ return [third?(z<3?0:z<3.9?1:2):z<3.6?0:z<4.6?1:2,d<=46?2:d<=75?1:0]
+}
+return [watch(t%10),watch((t+3)%9)]}
+function draw(){
+let [prof,ta]=state()
+r(0,0,480,320,'#ad7860')
+for(let j=0;j<320;j+=10){r(0,j,480,9,j%20?'#ce956d':'#d99f73');for(let i=(j*7)%51;i<480;i+=51){r(i,j,1,9,'#b87d61');r(i+5,j+3,18,1,'#ffffff22')}}
+r(0,0,480,56,'#efcf99');for(let i=0;i<480;i+=24)r(i,0,2,56,'#d7ab83')
+r(0,50,480,7,'#875550');r(0,0,480,4,'#966654')
+for(let a of [14,432]){box(a,12,34,45,'#995444');box(a+5,16,24,21,'#84b9c5');r(a+7,18,4,17,'#c7e4db');r(a+26,42,5,2,Y);r(a+4,3,26,8,'#287661');label('EXIT',a+17,10,W,7)}
+box(111,6,258,42,'#ae704b');r(114,9,252,35,'#275452');
+label('MSMK7025',157,20,W,11);label('AI, Algorithm,',157,30,M,8);label('Online Markets',157,40,M,8)
+r(198,13,1,27,'#62887c')
+label('AI Recommendations',252,22,W,9);label('CTR = Clicks / Views',252,36,Y,8)
+label('A/B TEST',332,19,W,8)
+for(let [a,h,k,l] of [[315,8,Y,'A'],[337,16,M,'B']]){r(a,40-h,9,h,k);label(l,a+14,40,W,7)}
+r(310,40,46,1,W)
+for(let a of [76,394]){box(a,10,10,22,'#504557');r(a+3,13,4,15,D)}
+person(240,65,2,true)
+r(233,52,15,1,'#15182c')
+for(let a of [234,241]){
+ box(a,50,6,6,'#c1e9f0')
+ r(a+1,51,2,1,'#fff')
+ r(a+(prof?3:1),52,1,3,D)
+}
+box(207,58,67,18,'#995043');r(209,59,63,5,'#f2bc79');label('HKU',240,73);box(216,51,14,10,'#536074')
+let tx=ta===0?395:352-(t+3)%9*9
+if(!hard)person(tx,69,1,true);box(373,63,45,13,'#b46b4b');label('TA',395,73)
+for(let [a,s,h] of [[240,prof,36],[tx,hard?0:ta,40]])if(s){box(a-10,h-12,21,12,s===1?Y:R);label(s===1?'?':'!!',a,h-3,D,10)}
+r(219,78,42,195,'#47516c')
+for(let j=0;j<11;j++){r(219,80+j*17,42,2,'#8990a1');r(223,81+j*17,3,1,Y);r(254,81+j*17,3,1,Y)}
+seats.forEach(([a,h],i)=>{
+let k=(i*17+Math.floor(i/10)*3)%13
+r(a-18,h-14,36,22,'#70464b');r(a-18,h-13,36,18,'#946052')
+box(a-18,h-24,37,13,'#b36b49');r(a-17,h-23,35,8,'#f2b973');r(a-17,h-23,35,1,'#ffe0a2')
+if(k%2){r(a+6,h-22,9,6,W);r(a+7,h-20,6,1,'#8ba6ae')}else{box(a-13,h-27,13,9,'#637790');r(a-12,h-18,12,2,'#d4c6b9')}
+if(k%4===0){r(a+10,h-25,4,7,'#68b9ae');r(a+11,h-27,2,2,W)}
+if(!(third&&a===202&&h===209)&&!(hard&&a===278&&h===141)&&k<10&&!(a===202&&h===175))person(a,h-1,k+i)
+box(a-9,h-6,19,9,'#364460');r(a-7,h-5,15,2,'#687c98')
+})
+for(let a of [27,453]){box(a-8,280,17,15,'#ac5945');for(let i=0;i<7;i++){r(a-2,266+i,4,15,'#326451');r(a-13+i*4,263+Math.round(6*Math.cos(i*2)),6,12,i%2?'#468958':'#76aa57')}}
+box(224,247,32,36,'#e8c99f');r(246,248,9,33,'#b48e7d');r(225,248,30,7,'#fff1c4');r(224,278,32,4,'#896960')
+label('←   SAFE   →',240,315,D)
+if(hard){
+ let h=Math.round(patrol())
+ for(let j=-46;j<=46;j++){
+ let w=Math.round(Math.sqrt(46*46-j*j))
+ r(240-w,h+j,w*2,1,'#ff415732')
+ r(240-w,h+j,2,1,R);r(240+w,h+j,2,1,R)
+ }
+ person(240,h,1,true);box(229,h-32,22,11,R);label('TA',240,h-23,D)
+ if(third&&!signed){
+ let k=calling()?R:Y
+ box(191,140,22,14,k);label('★',202,151,D,11);r(187,179,31,3,k)
+}
+if(!got){
+ const {x:a,y:b,reach:w}=bread
+ for(let v of [b-30,b+5])r(a-w,v,w*2+1,3,Y)
+ box(a-16,b-23,33,17,Y);label('A',a-8,b-11,D,11)
+ box(a,b-19,13,10,'#e18a36');r(a+2,b-20,9,3,W);r(a+4,b-16,2,4,Y);r(a+8,b-16,2,4,Y)
+}
+if(p[1]<goal[1]){
+ const [a,b,l,k]=secondHalf()?[202,209,'C',M]:[278,141,'B',M]
+ r(a-14,b+4,29,3,k);box(a-10,b-35,21,15,k);label(l,a,b-23,D,11)
+ }
+}
+person(Math.round(x),Math.round(y),99,true)
+let cy=y-29+Math.round(Math.sin(performance.now()/200)*2)
+for(let i=0;i<5;i++)r(x-5+i,cy+i,11-2*i,1,Y)
+if(t-pickedAt<1.6){box(x-21,y-45,43,13,M);label('GET +1',x,y-35,D,9)}
+if(held===0){box(x+4,y-10,10,7,'#fa9635');r(x+6,y-10,6,2,Y)}
+if(held===1){box(x-6,y-8,13,8,'#68d6fd');r(x-4,y-5,8,2,W)}
+}
+
+const walls=[[207,58,67,18],[373,63,45,13],[224,247,32,36],[19,280,17,15],[445,280,17,15],...seats.map(([a,h])=>[a-18,h-24,37,13])]
+function clearAt(a,b){
+ return a>=8&&a<=472&&b>=61&&b<=316&&!walls.some(([u,v,w,h])=>a>u-6&&a<u+w+6&&b>v-2&&b<v+h+3)
+}
+const safe=()=>y>=286&&Math.abs(x-240)<=16
+const seated=()=>seats.some(([a,h],i)=>((i*17+Math.floor(i/10)*3)%13>=10||a===202&&h===175)&&Math.abs(a-x)<=14&&Math.abs(h-y)<=7)
+const keys=new Set(),dirs=['ArrowLeft','ArrowUp','ArrowDown','ArrowRight'],codes=[...dirs,'KeyA','KeyW','KeyS','KeyD']
+function press(k){if(!paused&&!over){keys.add(k);start=true;held=-1}}
+function move(dt){
+ const down=i=>Number(keys.has(dirs[i])||keys.has(codes[i+4]))
+ let dx=down(3)-down(0),dy=down(2)-down(1)
+ if(!dx&&!dy)return
+ let d=dt*95/Math.hypot(dx,dy),steps=Math.ceil(d)
+ for(let i=0;i<steps;i++){
+ let a=x+dx*d/steps,b=y+dy*d/steps
+ if(clearAt(a,y))x=a
+ if(clearAt(x,b))y=b
+ }
+}
+Array.from($('pad').children).forEach((btn,i)=>{
+ btn.onpointerdown=e=>{btn.setPointerCapture(e.pointerId);press(dirs[i])}
+ btn.onlostpointercapture=()=>keys.delete(dirs[i])
+})
+function hold(i){if(!paused&&!over&&!keys.size&&p[i]<goal[i]&&allowed(i)){held=i;start=true}}
+;['eat','play'].forEach((id,i)=>$(id).onpointerdown=e=>{e.target.setPointerCapture(e.pointerId);hold(i)})
+onpointerup=onpointercancel=()=>held=-1
+function pause(){if(over)return;keys.clear();paused=!paused;held=-1;$('pause').textContent=paused?'继续':'暂停'}
+$('pause').onclick=pause
+onblur=()=>{if(start&&!paused)pause()}
+onkeydown=e=>{if(e.repeat)return;let k=e.code;if(k==='KeyP')pause();if(codes.includes(k)){e.preventDefault();press(k)}if(k==='KeyE'||k==='KeyG')hold(+(k==='KeyG'))}
+onkeyup=e=>{keys.delete(e.code);if(['KeyE','KeyG'].includes(e.code))held=-1}
+function tick(dt){
+t+=dt
+move(dt)
+pickup()
+if(calling()){
+ answer=home()&&!keys.size&&held<0?answer+dt:0
+ if(answer>=2&&t<=limit-28)signed=true
+ if(t>=limit-28&&!signed){
+ over=true;held=-1;$('end').hidden=false
+ $('result').textContent='点名缺席！'
+ $('summary').textContent='倒计时 40 至 28 秒期间，回到 ★ 松手站定 2 秒。'
+ return
+ }
+}
+let danger=state().includes(2)&&!safe()
+risk=Math.max(0,risk+dt*(held>=0&&danger?(hard?110:y<140?88:64):hard?-9:-13))
+if(held>=0){p[held]+=dt;if(p[held]>=goal[held]){p[held]=goal[held];held=-1}}
+if(third&&held===1&&secondHalf()&&!atB()){p[1]=6;held=-1}
+let win=(!third||signed)&&p.every((v,i)=>v>=goal[i])
+if(win||risk>=100||t>=limit){if(win&&risk<100&&!third)$('swap').textContent='下一关 ›'
+over=true;held=-1;$('end').hidden=false;$('result').textContent=risk>=100?'被点名了！':win?'下课！完美摸鱼':'下课铃响了…';$('summary').textContent=risk>=100?'「黄耳机那位，AI 推荐怎么影响点击率？」':win?'菠萝包吃完了，排位也赢了。用时 '+Math.ceil(t)+' 秒':'任务没做完，注意教授和 TA 的动向。'}
+}
+function frame(now){
+let dt=Math.min(.1,(now-last)/1000);last=now;if(start&&!paused&&!over)tick(dt)
+draw()
+let n=Math.ceil(limit-t);$('time').textContent=(n>=60?'01:':'00:')+String(Math.max(0,n)%60).padStart(2,'0')
+$('percent').textContent=$('risk').style.width=Math.min(100,Math.floor(risk))+'%'
+let [f,s]=state()
+$('info').style.color=paused||safe()?M:[M,Y,R][Math.max(f,s)]
+$('info').innerHTML=paused?'已暂停 · 按 P 继续':'教授　'+['写板书','即将回头！','正在扫视'][f]+'<br>TA　　'+['改作业','准备巡查！','正在巡查'][s]+'<br>'+(!start?'黄耳机是你 · 方向键移动':safe()?'柱后安全，可以偷吃':Math.max(f,s)===2?'快松手！警觉满了就被抓':f||s?'注意预警，准备松手':seated()?'已就座，可以摸鱼':'靠近空座可打游戏')
+if(hard&&!paused){
+ let hint=!got?'去左后排 A 拿菠萝包':p[0]<8?(safe()?'按住 E 偷吃':'随处按 E · 柱后安全'):atB()?'按住 G 开黑':'去右侧第二排 B'
+ if(atB()&&p[1]<goal[1])hint='按住 G 开黑'
+ if(third){
+ $('roll').textContent=signed?'✓ 已签到':calling()?'点名！剩 '+Math.ceil(limit-28-t)+' 秒 · ★ 站定 '+Math.min(100,Math.floor(answer*50))+'%':'倒计时 40 秒时回 ★ 签到'
+ $('roll').style.background=calling()?'#9c3549':'#493554'
+ if(p[1]>=12)hint=!got?'去 A 取包':p[0]<8?'按 E 偷吃':signed?'任务完成':'等待点名，返回 ★'
+ else if(got&&(secondHalf()||p[0]>=8))hint=atB()?'按住 G 开黑':secondHalf()?'换到左侧第四排 C':'去右侧第二排 B'
+ if(calling())hint=home()?'松开所有键，站定 2 秒':'快回左侧第三排 ★'
+ }
+ if(!calling()&&!safe()&&Math.max(f,s)===2)hint=held>=0?'快松手！':'别摸鱼 · '+hint
+ $('info').innerHTML='教授　'+['讲课中','即将回头！','正在扫视'][f]+'<br>TA　　'+['过道巡逻','就在附近','进入红圈！'][s]+'<br>'+hint
+}
+;['a','b'].forEach((id,i)=>{let v=Math.floor(p[i]/goal[i]*100);$(id).textContent=v+'%';$(id+id).style.width=v+'%';let btn=$(i?'play':'eat');btn.disabled=v===100||!allowed(i);btn.className=held===i?'active':''})
+
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame)
+</script></html>
