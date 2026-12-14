@@ -1,133 +1,121 @@
 <!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>摸鱼事务所 · 金钟课堂</title>
 <style>
-*{box-sizing:border-box;user-select:none}body{margin:0;background:repeating-linear-gradient(135deg,#181c32 0 10px,#1b2037 10px 12px);color:#fff3d6;font:bold 15px system-ui;display:grid;place-items:center;min-height:100dvh}main{width:min(96vw,1080px,143vh);padding:14px 0}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:9px}h1{font-size:clamp(20px,3vw,31px);margin:0;letter-spacing:2px}b{color:#ffd274}small{font: bold 13px monospace;color:#aeb9d9}section{display:grid;grid-template-columns:1fr 245px;gap:15px;margin:14px 0}article,aside{border:3px solid #101427;box-shadow:0 5px #0d1121;background:#2b3451;border-radius:8px;overflow:hidden}article{position:relative;align-self:center}canvas{width:100%;display:block;image-rendering:pixelated;cursor:pointer;touch-action:manipulation}aside{padding:15px;display:flex;flex-direction:column;justify-content:space-evenly;gap:10px}button{font:inherit;cursor:pointer;border:2px solid #16182d;border-radius:6px;color:#24243b;background:#ffd17b;padding:10px;box-shadow:0 3px #14182e;touch-action:none}button:active,.active{transform:translateY(3px);box-shadow:none;filter:brightness(1.15)}button:disabled{background:#83dbb1}i{display:block;background:#181f36;height:9px;margin-top:7px}em{display:block;height:100%;background:#72dfb1}#risk{background:#fd8075}#info{background:#181f36;padding:10px;font-size:14px;line-height:1.7;color:#8deac8}footer{font-size:13px;color:#c1cbe3}#end{position:absolute;inset:0;background:#10132bd9;text-align:center;padding-top:16%}#time{font:bold 26px monospace}header button{padding:6px 12px} @media(max-width:760px){section{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;padding:10px}#info,aside>div:first-child{grid-column:span 2}footer{flex-wrap:wrap}small{font-size:11px}}
-#pad{display:flex;gap:4px;grid-column:1/-1}#pad button{flex:1;background:#bcb0ff;padding:9px 0}canvas{cursor:default}body{background:radial-gradient(#343355 1px,transparent 1.4px) 0 0/16px 16px,#14152b}
-main{width:min(95vw,1200px,154vh)}
-header{gap:16px}header div{margin-right:auto}header small{letter-spacing:2px;color:#89edcd}
-h1{font-weight:950;text-shadow:2px 3px #090b1b}
-header button,#pad button{background:#383a60;color:#f6eeff;border-color:#101122}
-#time{font-size:30px;letter-spacing:1px}
-section{grid-template-columns:1fr 278px;gap:18px}
-article,aside{border:3px solid #545783;box-shadow:0 6px #090b1b;background:#252744;border-radius:12px}
-article{padding:6px;background:#343758}
-canvas{border-radius:5px}
-aside{padding:16px;gap:12px}
-#info{background:#15182f;border-radius:6px;font: bold 14px/1.6 system-ui;min-height:88px}
-#level{letter-spacing:1px}
-i{height:10px;border-radius:3px;overflow:hidden}
-em{background:repeating-linear-gradient(90deg,#75edbf 0 13px,#56cda9 13px 15px)}
-#bb{background:#8bcaff}
-#skill{background:#cbb5ff}#pad button{background:#414469}
-#skill:disabled,#eat:disabled,#play:disabled{background:#414462;color:#bec3db}
-#end:not([hidden]),#veil:not([hidden]){position:absolute;inset:0;background:#10132be8;display:grid;place-content:center;text-align:center;padding:12px}
-#summary{white-space:pre-line;line-height:1.7}
-#end button{margin:5px}
-#meter{display:flex;align-items:center;gap:12px;padding:10px 6px 5px;font:bold 13px monospace}
-#meter i{margin:0;flex:1}#meter em{transition:none}
-footer{gap:12px;flex-wrap:wrap;line-height:1.6}
-@media(max-width:900px){
-main{width:min(96vw,640px);padding:8px 0}
-header{gap:5px;flex-wrap:wrap}header small{display:none}header button{padding:6px;font-size:12px}h1{font-size:17px;letter-spacing:0}#time{font-size:18px}
-section{grid-template-columns:1fr;gap:10px;margin:10px 0}
-aside{display:grid;grid-template-columns:1fr 1fr;padding:9px;gap:7px;font-size:13px}
-aside>div:first-child,#info{grid-column:auto}#level{font-size:11px;letter-spacing:0}#stars{font-size:10px}
-#info{grid-column:1/-1;min-height:0;padding:5px;font-size:12px}
-#roll{grid-column:1/-1}
-#eat{grid-column:1;grid-row:5}#play{grid-column:2;grid-row:5}
-.task{grid-row:4}#skill{grid-column:1/-1;padding:8px}
-#meter{font-size:11px;padding:5px 2px 0;gap:5px}
-#pad button{padding:12px 0}#summary{font-size:13px;margin:6px}
-}
-body{background:radial-gradient(ellipse at top,#21585660,transparent 65%),repeating-linear-gradient(0deg,transparent 0 31px,#9fe7cc09 31px 32px),repeating-linear-gradient(90deg,#10262c 0 31px,#193439 31px 32px);color:#fff6db}
-main{width:min(96vw,1260px,157vh)}
-header{padding:0 2px}
-header>div{display:grid;grid-template-columns:auto auto;column-gap:15px;align-items:center}
-header>div:before{content:"";grid-row:span 2;width:54px;height:49px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffbd49' d='M1 6h3V4h3V2h6v2h3v2h2v6h-3v2H7v-2H4v-2H1l2-2z'/%3E%3Cpath fill='%23fff1b1' d='M6 6h2V4h4v2H8v2H6z'/%3E%3Cpath fill='%23162831' d='M13 6h2v3h-2zM6 9h4v2H6z'/%3E%3C/svg%3E") center/contain no-repeat}
-h1{letter-spacing:3px}h1 b{color:#ffbd49}
-header button,#pad button{background:#26454a;border-color:#507277;color:#fff6db}
-#time{border:2px solid #51726b;background:#091c23;color:#ffca5d;padding:6px 14px;border-radius:8px}
-section{grid-template-columns:minmax(0,1fr) 300px;align-items:stretch}
-article,aside{box-shadow:0 6px #07181f;border:3px solid #091b20;border-radius:14px}
-article{background:#24484a;padding:10px;outline:1px solid #547b73}
-canvas{cursor:crosshair}
-#meter{padding:13px 4px 4px;font-size:15px}
-aside{color:#263338;background:#fff1cf;gap:10px;padding:15px;justify-content:space-evenly}
-aside>div:first-child{border-bottom:2px dashed #c9b891;padding-bottom:10px}
-#level{color:#245454;font-size:14px}#stars{color:#bb6419}
-#info{background:#18363b;padding:10px 13px;min-height:88px}
-#roll{cursor:pointer;border-radius:5px}
-aside i{background:#ddcfae;border-radius:6px}
-.task small{color:#315358}
-aside button{padding:10px;border-color:#203138;box-shadow:0 3px #203138;border-radius:8px}
-#eat{background:#ffbf4a}#play{background:#78d6ff}
-#eat.active,#play.active{background:#ff7768}
-#skill{background:#89e4c2}
-#eat:disabled,#play:disabled,#skill:disabled{background:#d7d4bf;color:#55615c}
-#pad{display:none}
-footer{color:#bbe1d5}
-@media(pointer:coarse){#pad{display:flex}}
-@media(max-width:900px){
- main{width:min(96vw,660px)}
- section{grid-template-columns:1fr}
- header>div:before{width:28px;height:26px}header>div{column-gap:5px}
- h1{letter-spacing:0}#time{padding:3px 5px}
- article{padding:5px}#meter{font-size:11px;padding:7px 2px 2px}
- aside{padding:9px;gap:7px}#level{font-size:11px}aside>div:first-child{padding:0;border:0}
- #info{min-height:0;padding:6px 9px}#pad{display:none}
-}
-@media(min-width:901px){
-aside:before{content:"本节任务　/　MISSION LOG";font:bold 15px monospace;letter-spacing:1px;color:#235057;border-left:5px solid #ed9f28;padding-left:9px}
-aside:after{content:"黄灯停手可补飞机 · 红灯行动会被发现";font-size:12px;color:#675837;border-top:2px dashed #c9b891;padding-top:12px}
-}
-body{background:radial-gradient(ellipse at 40% 0,#24455c,transparent 78%),repeating-linear-gradient(45deg,#101d34 0 12px,#132139 12px 14px)}
-main{width:min(96vw,1240px,146vh)}
-#collection{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,#10405d,#146166 58%,#173549);border:2px solid #4a8990;border-radius:12px;box-shadow:0 4px #061721;margin-top:12px;padding:5px 16px}
-#tank{width:clamp(140px,24vw,320px);cursor:default}
-#fish,#score{font-size:17px;color:#ffdc79}
-#unlock{color:#b4ffed;font:600 13px system-ui;display:block}
-#score{margin-left:auto}
-#friend{background:#ffadc2;font-size:14px}
-#friend:disabled{background:#234459;color:#ffccde;border-color:#427077}
-article{background:#1b344b;outline-color:#527287}
-aside{background:repeating-linear-gradient(#ffefd2 0 26px,#f7e5c7 26px 27px)}
-#beat{display:flex;align-items:center;width:100%;gap:12px;background:#123e48;color:#fff2cb;padding:9px;font-size:13px}
-#beat:disabled{background:#26394b;color:#c2d3de}
-#track{flex:1;position:relative;height:13px;background:linear-gradient(90deg,#0b1929 35%,#ffb92c 35% 65%,#0b1929 65%);border-radius:4px}
-#pin{position:absolute;top:-4px;height:21px;width:5px;background:white;border:1px solid #142032;transform:translateX(-50%)}
-#beat:not(:disabled) #track{box-shadow:0 0 12px #ffd87866}
-#end{z-index:2}#summary{color:#ffe6a6}
-@media(max-width:900px){
-main{width:min(96vw,630px)}#collection{gap:6px;padding:5px 8px;display:grid;grid-template-columns:30% 1fr;margin-top:6px}
-#fish,#score,#unlock,#friend{font-size:11px}#tank{width:100%}#friend{padding:5px}#score{margin:0}#beat{font-size:11px;display:grid;grid-template-columns:1fr;padding:5px 12px;gap:5px}
-#summary{font-size:11px;line-height:1.4}#end button{padding:5px}
-}
-@media(min-width:901px){
- #beatText{width:224px}#friend{min-width:225px}
- main{width:min(96vw,1240px,calc(150vh - 153px))}
-}
+*{box-sizing:border-box;user-select:none}
+[hidden]{display:none!important}
+:root{--ink:#151530;--cream:#fff3d7;--gold:#ffcd62;--mint:#77efd2;--panel:#272749}
+body{margin:0;background:linear-gradient(#191c45 0%,#504480 52%,#ed917a 90%);color:var(--cream);font:700 15px system-ui,sans-serif;min-height:100dvh;display:grid;place-items:center}
+.sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+main{width:min(95vw,1250px,max(930px,150vh - 40px));padding:14px 0 20px}
+header,.line,nav,.actions,.title,#meter,#beat,.levelhead,footer{display:flex;align-items:center;gap:10px}
+header,.line,.levelhead,footer{justify-content:space-between}
+header{margin:0 2px 14px}
+.title svg{width:62px;filter:drop-shadow(0 4px var(--ink))}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,2.6vw,36px);letter-spacing:3px;line-height:1.2;text-shadow:0 4px var(--ink);font-weight:1000}
+small,.caption{font:800 11px monospace;letter-spacing:1.6px;color:#c9c6ed}
+button,nav a{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;transition:transform .12s,filter .12s;background:#34345c;border:2px solid var(--ink);border-radius:10px;box-shadow:inset 0 2px #ffffff24,0 3px var(--ink);padding:9px 13px;text-decoration:none}
+button:hover:enabled,nav a:hover{filter:brightness(1.12);transform:translateY(-2px)}
+button:enabled:active,nav a:active{transform:translateY(2px)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button:disabled{cursor:default}
+nav{background:#181932ab;padding:5px;border:1px solid #ffffff25;border-radius:13px;gap:3px}
+nav a{font-size:14px;color:#d5cee9;background:none;border-color:transparent;box-shadow:none;padding:7px 12px}
+nav a.current{background:var(--gold);color:var(--ink);box-shadow:inset 0 -3px #e69844}
+.actions button{font-size:14px;min-width:60px}
+section{display:grid;grid-template-columns:minmax(0,1fr) clamp(284px,25vw,326px);gap:16px;align-items:start}
+article,aside,dialog{background:var(--panel);border:3px solid var(--ink);border-radius:18px;box-shadow:inset 0 2px #67658d,0 6px #111029,0 14px 32px #100e2940}
+article{padding:0 11px 12px;position:relative;overflow:hidden}
+.levelhead{padding:9px 4px;gap:14px}
+#time{font:900 26px monospace;color:var(--gold);letter-spacing:1px}
+#level{font-size:14px}#stars{color:var(--gold);letter-spacing:2px}
+#score{margin-left:auto;font:700 14px monospace;color:#fff0cc}
+#gain{position:absolute;color:var(--gold);right:95px;top:32px;pointer-events:none;z-index:1;text-shadow:0 2px 3px #000}
+@keyframes rise{from{opacity:1;transform:translateY(9px)}to{opacity:0;transform:translateY(-14px)}}
+canvas{display:block;width:100%;image-rendering:pixelated}
+#c{border-radius:7px;cursor:crosshair;touch-action:manipulation;box-shadow:0 0 0 3px #12142d}
+#meter{margin:10px 0 7px;border-radius:7px;padding:7px 10px;font-size:14px}
+i{display:block;overflow:hidden;background:#11152d;height:9px;border-radius:5px}
+em{display:block;height:100%;background:var(--mint)}
+#meter i{flex:1}#status{white-space:nowrap}
+#beat{width:100%;background:#464173;font-size:13px;padding:9px 12px}
+#beat:disabled{background:#20203b;color:#c0bedb}
+#track{position:relative;flex:1;background:linear-gradient(90deg,#10122b 35%,#ffbd3c 35% 65%,#10122b 65%);height:12px;border-radius:5px}
+#pin{position:absolute;width:5px;background:white;top:-4px;height:20px;transform:translateX(-50%);border:1px solid #333}
+#beatText{width:221px}
+aside{display:flex;flex-direction:column;gap:11px;padding:15px;align-self:stretch;justify-content:space-evenly}
+#percent{color:#ff9b93;font-family:monospace}
+#risk{background:repeating-linear-gradient(90deg,#ff737c 0 16px,#e55265 16px 18px)}
+.danger i{margin-top:7px;height:11px}
+#info{background:#171933;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.65;min-height:88px;border-left:4px solid currentColor}
+.task{display:grid;text-align:left;grid-template-columns:54px 1fr;align-items:center;gap:12px;color:#302144;padding:11px 12px;box-shadow:inset 0 3px #ffffff69,inset 0 -5px #0002,0 3px #12102b;border-radius:13px}
+.task svg{width:100%;filter:drop-shadow(0 3px #35234135)}
+.task i{margin:5px 0;background:#18163138;height:7px}
+.task em{background:#433557}
+.task .line{font-size:15px}
+.task strong{display:block;font-size:13px}
+#eat{background:#ffcd70}#play{background:#95dffc}
+.task.active{background:#ff9187!important;outline:2px solid #ffdad4}
+.task:disabled{background:#9ddac8!important}
+#skill{background:#b8a9ff;color:#282144}#skill:disabled{background:#8a85ae}
+#friend,#roll{font-size:13px}
+#friend{background:#ffb2cf;color:#462341}
+#friend:disabled{background:#393457;color:#e2c5df;box-shadow:none}
+#roll{color:#fff2a7}
+#collection{background:linear-gradient(160deg,#1b5564,#133651);border:2px solid #48778a;padding:9px 12px;border-radius:12px}
+#fish{color:#9af4da;font-size:14px}
+#unlock{font-size:12px;color:#deeffd}
+#tank{height:48px}
+footer{margin:15px 3px 0;font-size:13px;color:#f1ebff;text-shadow:0 2px 3px #100e29}
+#end,#veil{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:16px;background:#13142deb;padding:14px;z-index:3}
+#end button,#veil button,dialog button{background:var(--gold);color:var(--ink);margin:5px}
+#summary{white-space:pre-line;line-height:1.9;color:#ffe6a6}
+dialog{color:var(--cream);padding:24px;width:min(92vw,450px);line-height:1.7}
+dialog::backdrop{background:#0d1029cf}
+dialog p{margin:13px 0;font-size:14px}dialog b{color:var(--gold)}
 @media(min-width:901px) and (max-height:830px){
- main{padding:6px 0;width:min(97vw,max(910px,150vh - 98px))}
- section{margin:8px 0;gap:12px;grid-template-columns:minmax(0,1fr) 276px}
- aside{padding:10px;gap:6px}aside button{padding:7px}
- #tank{width:200px}#collection{margin-top:6px;padding:3px 10px;gap:9px}
- #score,#fish{font-size:14px}#meter{padding:5px}header h1{font-size:23px}
+main{padding:8px 0 12px;width:min(96vw,max(925px,150vh - 24px))}
+header{margin-bottom:9px}.title svg{width:48px}h1{font-size:25px}
+aside{gap:6px;padding:10px}.task{padding:8px 11px;grid-template-columns:46px 1fr}
+#info{padding:6px 10px;min-height:74px;line-height:1.45}
+#tank{height:34px}#collection{padding:6px 10px}
+.levelhead{padding:4px}#meter{margin:7px 0 4px}footer{font-size:12px}
 }
-#meter{padding:8px;border-radius:6px;margin:6px 0;font-weight:900}
-#status{white-space:nowrap}
-@media(max-width:600px){#meter{padding:5px;font-size:10px}#meter i{min-width:14px}}
+@media(max-width:900px){
+main{width:min(95vw,650px);padding:8px 0 18px}header{flex-wrap:wrap;gap:7px;margin-bottom:8px}
+h1{font-size:20px}.title{gap:6px}.title svg{width:38px}small{font-size:9px;letter-spacing:.8px}
+.actions{gap:4px}.actions button{min-width:0;padding:7px 8px;font-size:12px}
+nav{order:3;width:100%;padding:2px}nav a{flex:1;text-align:center;padding:4px 0;font-size:12px}
+section{grid-template-columns:1fr;gap:9px}article{padding:0 6px 7px;border-radius:12px}
+.levelhead{gap:5px;padding:6px 1px}#level,#score,#stars{font-size:11px;letter-spacing:0}#time{font-size:17px}
+#meter{margin:6px 0 4px;font-size:11px;padding:5px}#beat{padding:7px;display:grid;grid-template-columns:1fr auto;gap:8px}#beatText{width:auto;font-size:10px}
+aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px;border-radius:12px}
+#info,.danger,#collection,#roll{grid-column:1/-1}
+#info{font-size:12px;line-height:1.45;min-height:0;padding:5px 8px}
+.danger{display:flex;align-items:center;gap:10px;font-size:12px}.danger i{flex:1;margin:0}
+.task{padding:8px 5px;grid-template-columns:30px 1fr;gap:5px}.task .line,.task strong,#skill,#friend{font-size:11px;gap:2px}
+#friend,#skill{padding:7px 3px}
+#collection{display:flex;align-items:center;gap:8px}#tank{width:34%;height:auto}#fish,#unlock{font-size:11px}
+footer{display:block;font-size:11px}footer span+span{display:none}
+#end{gap:6px}#summary{font-size:11px;line-height:1.45}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<main><header><div><small>HKU / ADMIRALTY　香港大学 · 金钟校区</small><h1>摸鱼事务所 <b>课堂篇</b></h1></div><b id=time>01:00</b><button hidden id=prev>‹ 1</button><button id=swap>第二关 ›</button><button id=audio>♫ 关</button><button id=pause>暂停</button></header>
-<div id=collection><canvas id=tank width=220 height=44></canvas><div><b id=fish></b><small id=unlock></small></div><span id=score></span><button id=friend></button></div>
-<section><article><canvas width=480 height=320 id=c></canvas><div id=meter><span id=clock></span><i><em id=phase></em></i><span id=status></span></div><button id=beat><span id=track><span id=pin></span></span><span id=beatText></span></button><div hidden id=veil><h1>课间休息</h1><p>点击继续 · P</p></div><div hidden id=end><h1 id=result></h1><p id=summary></p><div><button onclick="location.reload()">重试 ↻</button><button hidden id=next>下一关 ›</button></div></div></article>
-<aside><div class=line><b id=level>LEVEL 01　｜　MSMK7025</b><b id=stars></b></div>
-<div><div class=line>警觉值<span id=percent></span></div><i><em id=risk></em></i></div>
-<div id=roll hidden style="background:#493554;color:#ffdb88;padding:7px;font-size:13px"></div><div id=info></div>
-<div class=task><div class=line><span id=food>偷吃菠萝包</span> <small id=a></small></div><i><em id=aa></em></i></div>
-<button id=eat>按住偷吃　 E</button>
-<div class=task><div class=line><span id=game>偷偷打游戏</span> <small id=b></small></div><i><em id=bb></em></i></div>
-<button id=play style="background-color:#97caff">按住开黑　 G</button>
-<button id=skill></button><div id=pad><button>←</button><button>↑</button><button>↓</button><button>→</button></div></aside></section>
-<footer><span id=tips>点击地图自动绕桌 · 点击任务开始，再点停止 · 黄灯停手 +4 币</span><span>WASD 移动　空格打节奏　长按 E / G　F 干扰　P 暂停</span></footer></main>
+<svg class="sky" viewBox="0 0 640 360" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true"><defs><pattern id="windows" width="7" height="10" patternUnits="userSpaceOnUse"><rect width="2" height="3" fill="#ffce91" opacity=".52"/><rect x="4" y="6" width="2" height="2" fill="#9baaef" opacity=".45"/></pattern></defs><rect x="0" y="0" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="193" y="23" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="386" y="92" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="579" y="207" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="132" y="154" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="325" y="147" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="518" y="186" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="71" y="57" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="264" y="188" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="457" y="151" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="10" y="160" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="203" y="1" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="396" y="102" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="589" y="35" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="142" y="14" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="335" y="39" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="528" y="110" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="81" y="13" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="274" y="176" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="467" y="171" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="20" y="212" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="213" y="85" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="406" y="4" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="599" y="183" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="152" y="194" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="345" y="37" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="538" y="140" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="91" y="75" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="284" y="56" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="477" y="83" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="30" y="156" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="223" y="61" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="416" y="12" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="609" y="9" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="162" y="52" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="355" y="141" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="548" y="62" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="101" y="29" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="294" y="42" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="487" y="101" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="40" y="206" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="233" y="143" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="426" y="126" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="619" y="155" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="172" y="16" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="365" y="137" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="558" y="90" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="111" y="89" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="304" y="134" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="497" y="11" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="50" y="148" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="243" y="117" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="436" y="132" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="629" y="193" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="182" y="86" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="375" y="25" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="568" y="10" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="121" y="41" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="314" y="118" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="507" y="27" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="60" y="196" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="253" y="197" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="446" y="30" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="639" y="123" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="192" y="48" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="385" y="19" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="578" y="36" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="131" y="99" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="324" y="208" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="517" y="149" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="70" y="136" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="263" y="169" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="456" y="34" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="9" y="159" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="202" y="116" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="395" y="119" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="588" y="168" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="141" y="49" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="334" y="190" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="527" y="163" width="1" height="1" fill="#fff0ba" opacity=".58"/><rect x="80" y="182" width="1" height="1" fill="#fff0ba" opacity=".58"/><path fill="#433961" d="M0 360V178h5v-5h11v5h6v220z"/><rect x="2" y="182" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M25 360V231h5v-5h11v5h6v220z"/><rect x="27" y="235" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M50 360V188h5v-5h11v5h6v220z"/><rect x="52" y="192" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M75 360V241h5v-5h11v5h6v220z"/><rect x="77" y="245" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M100 360V198h5v-5h11v5h6v220z"/><rect x="102" y="202" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M125 360V155h5v-5h11v5h6v220z"/><rect x="127" y="159" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M150 360V208h5v-5h11v5h6v220z"/><rect x="152" y="212" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M175 360V165h5v-5h11v5h6v220z"/><rect x="177" y="169" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M200 360V218h5v-5h11v5h6v220z"/><rect x="202" y="222" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M225 360V175h5v-5h11v5h6v220z"/><rect x="227" y="179" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M250 360V228h5v-5h11v5h6v220z"/><rect x="252" y="232" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M275 360V185h5v-5h11v5h6v220z"/><rect x="277" y="189" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M300 360V238h5v-5h11v5h6v220z"/><rect x="302" y="242" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M325 360V195h5v-5h11v5h6v220z"/><rect x="327" y="199" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M350 360V248h5v-5h11v5h6v220z"/><rect x="352" y="252" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M375 360V205h5v-5h11v5h6v220z"/><rect x="377" y="209" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M400 360V162h5v-5h11v5h6v220z"/><rect x="402" y="166" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M425 360V215h5v-5h11v5h6v220z"/><rect x="427" y="219" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M450 360V172h5v-5h11v5h6v220z"/><rect x="452" y="176" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M475 360V225h5v-5h11v5h6v220z"/><rect x="477" y="229" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M500 360V182h5v-5h11v5h6v220z"/><rect x="502" y="186" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M525 360V235h5v-5h11v5h6v220z"/><rect x="527" y="239" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M550 360V192h5v-5h11v5h6v220z"/><rect x="552" y="196" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M575 360V245h5v-5h11v5h6v220z"/><rect x="577" y="249" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M600 360V202h5v-5h11v5h6v220z"/><rect x="602" y="206" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M625 360V159h5v-5h11v5h6v220z"/><rect x="627" y="163" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M650 360V212h5v-5h11v5h6v220z"/><rect x="652" y="216" width="18" height="156" fill="url(#windows)"/><path fill="#433961" d="M675 360V169h5v-5h11v5h6v220z"/><rect x="677" y="173" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M-10 360V246h5v-5h11v5h6v220z"/><rect x="-8" y="250" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M15 360V299h5v-5h11v5h6v220z"/><rect x="17" y="303" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M40 360V256h5v-5h11v5h6v220z"/><rect x="42" y="260" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M65 360V309h5v-5h11v5h6v220z"/><rect x="67" y="313" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M90 360V266h5v-5h11v5h6v220z"/><rect x="92" y="270" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M115 360V223h5v-5h11v5h6v220z"/><rect x="117" y="227" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M140 360V276h5v-5h11v5h6v220z"/><rect x="142" y="280" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M165 360V233h5v-5h11v5h6v220z"/><rect x="167" y="237" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M190 360V286h5v-5h11v5h6v220z"/><rect x="192" y="290" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M215 360V243h5v-5h11v5h6v220z"/><rect x="217" y="247" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M240 360V296h5v-5h11v5h6v220z"/><rect x="242" y="300" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M265 360V253h5v-5h11v5h6v220z"/><rect x="267" y="257" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M290 360V306h5v-5h11v5h6v220z"/><rect x="292" y="310" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M315 360V263h5v-5h11v5h6v220z"/><rect x="317" y="267" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M340 360V316h5v-5h11v5h6v220z"/><rect x="342" y="320" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M365 360V273h5v-5h11v5h6v220z"/><rect x="367" y="277" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M390 360V230h5v-5h11v5h6v220z"/><rect x="392" y="234" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M415 360V283h5v-5h11v5h6v220z"/><rect x="417" y="287" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M440 360V240h5v-5h11v5h6v220z"/><rect x="442" y="244" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M465 360V293h5v-5h11v5h6v220z"/><rect x="467" y="297" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M490 360V250h5v-5h11v5h6v220z"/><rect x="492" y="254" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M515 360V303h5v-5h11v5h6v220z"/><rect x="517" y="307" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M540 360V260h5v-5h11v5h6v220z"/><rect x="542" y="264" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M565 360V313h5v-5h11v5h6v220z"/><rect x="567" y="317" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M590 360V270h5v-5h11v5h6v220z"/><rect x="592" y="274" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M615 360V227h5v-5h11v5h6v220z"/><rect x="617" y="231" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M640 360V280h5v-5h11v5h6v220z"/><rect x="642" y="284" width="18" height="156" fill="url(#windows)"/><path fill="#202344" d="M665 360V237h5v-5h11v5h6v220z"/><rect x="667" y="241" width="18" height="156" fill="url(#windows)"/><path fill="#141a36" d="M0 338h640v22H0z"/></svg><main>
+<header><div class="title"><svg aria-hidden="true" viewBox="0 0 24 22" shape-rendering="crispEdges"><path fill="#16152e" d="M0 6h4v2h2V5h3V3h4V1h5v3h3v3h3v9h-3v2h-5v3h-5v-3H7v-2H4v2H0z"/><path fill="#ffba43" d="M2 9h2v2h4V7h3V5h8v3h3v7h-3v1H9v-2H6v-1H4v2H2z"/><path fill="#fff5ca" d="M10 13h12v2h-3v1H10zM10 7h4v2h-4z"/><path fill="#252348" d="M17 8h3v4h-3z"/><path fill="#70e6dd" d="M7 5h2V3h8v2H9v5h2v3H6V8h1z"/></svg><div><small>HKU · ADMIRALTY</small><h1>摸鱼事务所</h1></div></div>
+<nav aria-label="选择关卡"><a href="#1" id="stage1">01　课堂热身</a><a href="#2" id="stage2">02　走廊潜行</a><a href="#3" id="stage3">03　突击点名</a></nav>
+<div class="actions"><button id="help">玩法</button><button id="audio" aria-label="音效">♫ 关</button><button id="pause">暂停</button></div></header>
+<section><article><div class="levelhead"><b id="level">金钟教室</b><b id="stars"></b><span id="score"></span><span id="gain"></span><b id="time">01:00</b></div><canvas width=480 height=320 id=c></canvas><div id=meter><span id=clock></span><i><em id=phase></em></i><span id=status></span></div><button id=beat><span id=track><span id=pin></span></span><span id=beatText></span></button><div hidden id=veil><h1>课间休息</h1><button>继续上课　P</button></div><div hidden id=end><h1 id=result></h1><p id=summary></p><div><button onclick="location.reload()">重试 ↻</button><button hidden id=next>下一关 ›</button></div></div></article>
+<aside><div class="danger"><div class="line">警觉值 <span id="percent"></span></div><i><em id="risk"></em></i></div>
+<div id="info"></div><button id="roll" hidden></button>
+<button class="task" id="eat"><svg aria-hidden="true" viewBox="0 0 24 22" shape-rendering="crispEdges"><path fill="#43233a" d="M5 3h14v2h3v4h2v8h-3v2H3v-2H0V9h2V5h3z"/><path fill="#e16a29" d="M2 10h20v6h-3v1H5v-1H2z"/><path fill="#ffad29" d="M4 7h3V5h10v2h3v4h2v2H2v-2h2z"/><path fill="#fff2a9" d="M6 7h4v2H6zm6-2h4v2h-4zm-2 5h4v2h-4zm6-2h3v2h-3zM3 13h18v2H3z"/></svg><span><span class="line"><span id="food">偷吃菠萝包</span><b id="a"></b></span><i><em id="aa"></em></i><strong id="eatText"></strong></span></button>
+<button class="task" id="play"><svg aria-hidden="true" viewBox="0 0 24 22" shape-rendering="crispEdges"><path fill="#302246" d="M5 4h5v2h4V4h6v2h2v5h2v8h-6v-2h-2v-2H8v2H6v2H0v-8h2V6h3z"/><path fill="#8d7dfe" d="M4 7h16v5h2v5h-3v-2h-2v-2H7v2H5v2H2v-5h2z"/><path fill="#fff4d7" d="M6 8h2v2h2v2H8v2H6v-2H4v-2h2z"/><path fill="#ff647d" d="M17 8h3v3h-3z"/><path fill="#fde05a" d="M14 11h3v3h-3z"/></svg><span><span class="line"><span id="game">偷偷打游戏</span><b id="b"></b></span><i><em id="bb"></em></i><strong id="playText"></strong></span></button>
+<button id="skill"></button><button id="friend"></button>
+<div id="collection"><b id="fish"></b><canvas id="tank" width="220" height="44"></canvas><div id="unlock"></div></div></aside></section>
+<footer><span id="tips">点击地图移动 · 点击任务开始，再点停止 · 黄灯停手 +4 币</span><span>WASD 移动　空格打节奏　F 干扰　P 暂停</span></footer>
+<dialog id="guide"><h2>这节课怎么摸鱼？</h2><p id="mission"></p>
+<p><b>黄灯停手，红灯装乖</b><br>点击任务卡开始，再点停止。也可以长按 E 偷吃、G 开黑。警觉值到 100% 就会被抓。</p>
+<p><b>看准金色区域</b><br>摸鱼时，指针进入金区就点节奏条或按空格。每次经过只能打一次。按 F 扔纸飞机可获得 3 秒掩护。</p>
+<p><b>攒鱼币，养满 6 条鱼</b><br>点粉色标记帮助同学，成功可得 12 币和 4 秒掩护。通关再奖 20 币，失败保留一半。</p>
+<form method="dialog"><button>回到教室</button></form></dialog></main>
 <script>
 const $=id=>document.getElementById(id),g=$('c').getContext('2d'),D='#29243c',W='#fff3cf',M='#76ebbe',Y='#ffce55',R='#ff7664'
 function r(x,y,w,h,k){g.fillStyle=k;g.fillRect(Math.round(x),Math.round(y),w,h)}
@@ -154,13 +142,8 @@ function pickup(){
  $('food').textContent='已取包 · 菠萝包'
 }
 onhashchange=()=>location.reload()
-$('swap').onclick=()=>location.hash=third?'2':hard?'3':'2'
-$('prev').onclick=()=>location.hash='1'
-$('prev').hidden=!hard||third
 if(hard){
  goal=[8,10]
- $('swap').textContent=third?'‹ 第二关':'第三关 ›'
- $('level').textContent='LEVEL 02 ｜ MSMK7025'
  $('food').textContent='菠萝包 · 未领取'
  $('game').textContent='B 组队开黑'
  $('tips').textContent='方向键 / WASD · 左后排 A 自动取包 → 点击偷吃 · 右侧 B 按 G · 避开 TA 红圈'
@@ -171,7 +154,6 @@ const secondHalf=()=>third&&p[1]>=6
 const home=()=>Math.abs(x-202)<=15&&Math.abs(y-175)<=8
 if(third){
  goal=[8,12]
- $('level').textContent='LEVEL 03 ｜ 突击点名'
  $('game').textContent='B → C 换座开黑'
  $('roll').hidden=false
  $('tips').textContent='WASD 移动 · A 取包后点击偷吃 · B 和 C 各按 G 玩 6 秒 · 点名时回到 ★ 松手停留 2 秒'
@@ -277,6 +259,16 @@ function state(){
 const stage=third?3:hard?2:1
 const recordKey='lecture-rush-'+stage
 let holdStart=0,charges=1,shield=0,peak=0,perfect=0,bonusUntil=0,earned=false
+$('stage'+stage).className='current'
+$('level').textContent=['','课堂热身','走廊潜行','突击点名'][stage]
+$('mission').textContent=['','60 秒内吃完菠萝包、打完游戏。黄耳机是你，打游戏时要坐在空座上。','60 秒内先后完成两项任务。点 A 取包，点 B 就座开黑。移动时经过红圈不会被抓。','70 秒内完成两项任务。到 A 取包，在 B、C 各玩 6 秒。倒计时 40 秒时回到 ★，停留 2 秒签到。'][stage]
+let resumeAfterHelp=false
+$('help').onclick=()=>{
+ resumeAfterHelp=!paused&&!over
+ if(resumeAfterHelp)pause()
+ $('guide').showModal()
+}
+$('guide').onclose=()=>{if(resumeAfterHelp&&paused)pause()}
 let best=0
 try{best=Number(localStorage.getItem(recordKey))||0}catch{}
 // A run earns coins from real task progress, timed inputs and optional errands.
@@ -398,9 +390,16 @@ function aquarium(now){
   water.restore()
  }
 }
+let priorScore=0
 function arcadeHud(now){
  aquarium(now)
- $('score').textContent='本局 '+(over?settled:coins())+' 币　最高 '+record
+ const points=over?settled:coins()
+ if(points>priorScore&&!over&&$('gain').animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  $('gain').textContent='+'+(points-priorScore)
+  $('gain').animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-20px)'}],{duration:650,fill:'forwards'})
+ }
+ priorScore=points
+ $('score').textContent=points+' 币 · 最高 '+record
  $('fish').textContent='鱼缸 '+owned()+'/6 · '+bank+' 币'
  $('unlock').textContent=saved?collectionText():'本地存档不可用'
  $('friend').disabled=!friend||paused||over
@@ -478,7 +477,19 @@ label('AI Recommendations',252,22,W,9);label('CTR = Clicks / Views',252,36,Y,8)
 label('A/B TEST',332,19,W,8)
 for(let [a,h,k,l] of [[315,8,Y,'A'],[337,16,M,'B']]){r(a,40-h,9,h,k);label(l,a+14,40,W,7)}
 r(310,40,46,1,W)
-for(let a of [76,394]){box(a,10,10,22,'#504557');r(a+3,13,4,15,D)}
+// Sunset through the lecture hall windows
+for(const a of [55,376]){
+ box(a,7,49,36,'#925857')
+ for(let j=0;j<29;j++)r(a+3,10+j,43,1,['#746cb6','#9983c9','#d892bd','#ffb184','#ffd385'][Math.floor(j/6)])
+ if(a===376){r(a+26,16,9,9,W);r(a+24,18,13,5,W)}
+ for(let j=0;j<7;j++){
+  const h=4+(j*11+a)%13
+  r(a+3+j*6,39-h,6,h,'#494871')
+  r(a+4+j*6,40-h,2,2,Y)
+ }
+ for(const offset of [15,31])r(a+offset,9,2,31,'#693f50')
+ r(a-2,42,53,3,'#995f4b')
+}
 teacher(prof)
 box(207,58,67,18,'#995043');r(209,59,63,5,'#f2bc79');label('HKU',240,73);box(216,51,14,10,'#536074')
 let tx=ta===0?395:352-(t+3)%9*9
@@ -621,15 +632,11 @@ function move(dt){
  if(clearAt(x,b))y=b
  }
 }
-Array.from($('pad').children).forEach((btn,i)=>{
- btn.onpointerdown=e=>{btn.setPointerCapture(e.pointerId);press(dirs[i])}
- btn.onlostpointercapture=()=>keys.delete(dirs[i])
-})
 function hold(i){if(!paused&&!over&&!keys.size&&p[i]<goal[i]&&allowed(i)){route=[];mouseTask=-1;holdStart=t;held=i;start=true}}
 function pause(){if(over)return;route=[];keys.clear();paused=!paused;$('veil').hidden=!paused;held=-1;$('pause').textContent=paused?'继续':'暂停'}
 $('pause').onclick=pause
 onblur=()=>{if(start&&!paused)pause()}
-onkeydown=e=>{if(e.code==='Space'&&held>=0)e.preventDefault();if(e.repeat)return;let k=e.code;if(k==='Space'&&held>=0){e.preventDefault();strike();return}if(k==='KeyF')distract();if(k==='KeyP')pause();if(codes.includes(k)){e.preventDefault();press(k)}if(k==='KeyE'||k==='KeyG')hold(+(k==='KeyG'))}
+onkeydown=e=>{if($('guide').open)return;if(e.code==='Space'&&held>=0)e.preventDefault();if(e.repeat)return;let k=e.code;if(k==='Space'&&held>=0){e.preventDefault();strike();return}if(k==='KeyF')distract();if(k==='KeyP')pause();if(codes.includes(k)){e.preventDefault();press(k)}if(k==='KeyE'||k==='KeyG')hold(+(k==='KeyG'))}
 onkeyup=e=>{keys.delete(e.code);if(mouseTask!==held&&['KeyE','KeyG'].includes(e.code))release(+(e.code==='KeyG'))}
 function tick(dt){
 t+=dt
@@ -682,8 +689,8 @@ if(hard&&!paused){
 ;['a','b'].forEach((id,i)=>{let v=Math.floor(p[i]/goal[i]*100);$(id).textContent=v+'%';$(id+id).style.width=v+'%';let btn=$(i?'play':'eat');btn.disabled=v===100||paused||over
  const action=i?'开黑':'偷吃'
  const text=v===100?'✓ 已完成':held===i?'■ 点击停止'+action:!allowed(i)?i?'去 '+playSeat()[2]:'去 A 取菠萝包':'▶ 点击'+action+'　'+(i?'G':'E')
- if(btn.textContent!==text)btn.textContent=text
- btn.className=held===i?'active':''})
+ const caption=$(i?'playText':'eatText');if(caption.textContent!==text)caption.textContent=text
+ btn.className=held===i?'task active':'task'})
 
 if(!paused&&!over){
  const info=$('info')
