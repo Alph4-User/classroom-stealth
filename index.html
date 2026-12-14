@@ -38,6 +38,47 @@ aside>div:first-child,#info{grid-column:auto}#level{font-size:11px;letter-spacin
 #meter{font-size:11px;padding:5px 2px 0;gap:5px}
 #pad button{padding:12px 0}#summary{font-size:13px;margin:6px}
 }
+body{background:radial-gradient(ellipse at top,#21585660,transparent 65%),repeating-linear-gradient(0deg,transparent 0 31px,#9fe7cc09 31px 32px),repeating-linear-gradient(90deg,#10262c 0 31px,#193439 31px 32px);color:#fff6db}
+main{width:min(96vw,1260px,157vh)}
+header{padding:0 2px}
+header>div{display:grid;grid-template-columns:auto auto;column-gap:15px;align-items:center}
+header>div:before{content:"";grid-row:span 2;width:54px;height:49px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23ffbd49' d='M1 6h3V4h3V2h6v2h3v2h2v6h-3v2H7v-2H4v-2H1l2-2z'/%3E%3Cpath fill='%23fff1b1' d='M6 6h2V4h4v2H8v2H6z'/%3E%3Cpath fill='%23162831' d='M13 6h2v3h-2zM6 9h4v2H6z'/%3E%3C/svg%3E") center/contain no-repeat}
+h1{letter-spacing:3px}h1 b{color:#ffbd49}
+header button,#pad button{background:#26454a;border-color:#507277;color:#fff6db}
+#time{border:2px solid #51726b;background:#091c23;color:#ffca5d;padding:6px 14px;border-radius:8px}
+section{grid-template-columns:minmax(0,1fr) 300px;align-items:stretch}
+article,aside{box-shadow:0 6px #07181f;border:3px solid #091b20;border-radius:14px}
+article{background:#24484a;padding:10px;outline:1px solid #547b73}
+canvas{cursor:crosshair}
+#meter{padding:13px 4px 4px;font-size:15px}
+aside{color:#263338;background:#fff1cf;gap:10px;padding:15px;justify-content:space-evenly}
+aside>div:first-child{border-bottom:2px dashed #c9b891;padding-bottom:10px}
+#level{color:#245454;font-size:14px}#stars{color:#bb6419}
+#info{background:#18363b;padding:10px 13px;min-height:88px}
+#roll{cursor:pointer;border-radius:5px}
+aside i{background:#ddcfae;border-radius:6px}
+.task small{color:#315358}
+aside button{padding:10px;border-color:#203138;box-shadow:0 3px #203138;border-radius:8px}
+#eat{background:#ffbf4a}#play{background:#78d6ff}
+#eat.active,#play.active{background:#ff7768}
+#skill{background:#89e4c2}
+#eat:disabled,#play:disabled,#skill:disabled{background:#d7d4bf;color:#55615c}
+#pad{display:none}
+footer{color:#bbe1d5}
+@media(pointer:coarse){#pad{display:flex}}
+@media(max-width:900px){
+ main{width:min(96vw,660px)}
+ section{grid-template-columns:1fr}
+ header>div:before{width:28px;height:26px}header>div{column-gap:5px}
+ h1{letter-spacing:0}#time{padding:3px 5px}
+ article{padding:5px}#meter{font-size:11px;padding:7px 2px 2px}
+ aside{padding:9px;gap:7px}#level{font-size:11px}aside>div:first-child{padding:0;border:0}
+ #info{min-height:0;padding:6px 9px}#pad{display:none}
+}
+@media(min-width:901px){
+aside:before{content:"本节任务　/　MISSION LOG";font:bold 15px monospace;letter-spacing:1px;color:#235057;border-left:5px solid #ed9f28;padding-left:9px}
+aside:after{content:"黄灯停手可补飞机 · 红灯行动会被发现";font-size:12px;color:#675837;border-top:2px dashed #c9b891;padding-top:12px}
+}
 </style>
 <main><header><div><small>HKU / ADMIRALTY　香港大学 · 金钟校区</small><h1>摸鱼事务所 <b>课堂篇</b></h1></div><b id=time>01:00</b><button hidden id=prev>‹ 1</button><button id=swap>第二关 ›</button><button id=pause>暂停</button></header>
 <section><article><canvas width=480 height=320 id=c></canvas><div id=meter><span id=clock></span><i><em id=phase></em></i><span id=status></span></div><div hidden id=veil><h1>课间休息</h1><p>点击继续 · P</p></div><div hidden id=end><h1 id=result></h1><p id=summary></p><div><button onclick="location.reload()">重试 ↻</button><button hidden id=next>下一关 ›</button></div></div></article>
@@ -49,7 +90,7 @@ aside>div:first-child,#info{grid-column:auto}#level{font-size:11px;letter-spacin
 <div class=task><div class=line><span id=game>偷偷打游戏</span> <small id=b></small></div><i><em id=bb></em></i></div>
 <button id=play style="background-color:#97caff">按住开黑　 G</button>
 <button id=skill></button><div id=pad><button>←</button><button>↑</button><button>↓</button><button>→</button></div></aside></section>
-<footer><span id=tips>WASD / 方向键移动 · 从桌端绕行 · 松手装听课 · 柱后安全，打游戏仅限座位</span> <span>首次操作开始 · P 暂停　｜　按住至少 0.35 秒，黄灯时松开 E / G 补充纸飞机（最多 2 架）· F 干扰教授和 TA</span></footer></main>
+<footer><span id=tips>点击地图自动绕桌 · 点击任务开始，再点停止 · 黄灯停手补充纸飞机</span><span>WASD 移动　长按 E / G　F 干扰　P 暂停</span></footer></main>
 <script>
 const $=id=>document.getElementById(id),g=$('c').getContext('2d'),D='#29243c',W='#fff3cf',M='#76ebbe',Y='#ffce55',R='#ff7664'
 function r(x,y,w,h,k){g.fillStyle=k;g.fillRect(Math.round(x),Math.round(y),w,h)}
@@ -68,12 +109,12 @@ if(i===99){r(x-8,y-16,17,3,Y);r(x-8,y-14,3,5,Y);r(x+6,y-14,3,5,Y)}
 }
 const third=location.hash==='#3',hard=third||location.hash==='#2',limit=third?70:60
 let got=false,pickedAt=-10
-const bread={x:130,y:237,reach:24}
+const bread={x:130,y:235,reach:15}
 function pickup(){
- if(!hard||got||Math.abs(x-bread.x)>bread.reach||y<bread.y-44||y>bread.y+13)return
+ if(!hard||got||Math.abs(x-bread.x)>bread.reach||Math.abs(y-bread.y)>7)return
  got=true
  pickedAt=t
- $('food').textContent='已取包 · 随处按 E'
+ $('food').textContent='已取包 · 菠萝包'
 }
 onhashchange=()=>location.reload()
 $('swap').onclick=()=>location.hash=third?'2':hard?'3':'2'
@@ -83,9 +124,9 @@ if(hard){
  goal=[8,10]
  $('swap').textContent=third?'‹ 第二关':'第三关 ›'
  $('level').textContent='LEVEL 02 ｜ MSMK7025'
- $('food').textContent='A 取包 · 随处偷吃'
+ $('food').textContent='菠萝包 · 未领取'
  $('game').textContent='B 组队开黑'
- $('tips').textContent='方向键 / WASD · 左后排 A 自动取包 → 随处按 E · 右侧 B 按 G · 避开 TA 红圈'
+ $('tips').textContent='方向键 / WASD · 左后排 A 自动取包 → 点击偷吃 · 右侧 B 按 G · 避开 TA 红圈'
 }
 let signed=false,answer=0
 const calling=()=>third&&!signed&&t>=limit-40
@@ -96,8 +137,9 @@ if(third){
  $('level').textContent='LEVEL 03 ｜ 突击点名'
  $('game').textContent='B → C 换座开黑'
  $('roll').hidden=false
- $('tips').textContent='WASD 移动 · A 取包后随处按 E · B 和 C 各按 G 玩 6 秒 · 点名时回到 ★ 松手停留 2 秒'
+ $('tips').textContent='WASD 移动 · A 取包后点击偷吃 · B 和 C 各按 G 玩 6 秒 · 点名时回到 ★ 松手停留 2 秒'
 }
+if(hard)$('tips').textContent='点击 A 取包 · 点击任务开始，再点停止 · '+(third?'B / C 各玩 6 秒，点 ★ 回座签到':'点击 B 就座开黑')
 const patrol=()=>84+Math.abs(154-(t*(third?43:32))%308)
 const atB=()=>secondHalf()?Math.abs(x-202)<=14&&Math.abs(y-209)<=7:Math.abs(x-278)<=14&&Math.abs(y-141)<=7
 const allowed=i=>hard?(i?atB():got):!i||seated()
@@ -141,7 +183,7 @@ function finish(win,title,message){
   const stars=1+Number(peak<50)+Number(t<=limit-10)
   best=Math.max(best,stars)
   try{localStorage.setItem(recordKey,best)}catch{}
-  message='★'.repeat(stars)+'☆'.repeat(3-stars)+'　用时 '+Math.ceil(t)+' 秒　精准松手 × '+perfect+
+  message='★'.repeat(stars)+'☆'.repeat(3-stars)+'　用时 '+Math.ceil(t)+' 秒　精准停手 × '+perfect+
    '\n峰值警觉 '+Math.floor(peak)+'%（低于 50% +★） · 提前 10 秒 +★'
  }
  $('summary').textContent=message
@@ -158,7 +200,7 @@ function updateHud(){
  $('clock').textContent='教授 '+['回头前','扫视前','结束前'][f]+' '+remaining.toFixed(1)+'s'
  $('phase').style.width=100*remaining/(edges[f]-(edges[f-1]||0))+'%'
  $('phase').style.background=[M,Y,R][f]
- $('status').textContent=paused?'暂停':shield?'干扰 '+shield.toFixed(1)+'s':safe()?'安全区':bonusUntil>t?'精准松手！':Math.max(f,s)===2?'松手！':f||s?'现在松手':'可以行动'
+ $('status').textContent=paused?'暂停':shield?'干扰 '+shield.toFixed(1)+'s':safe()?'安全区':bonusUntil>t?'精准停手！':Math.max(f,s)===2?'停手！':f||s?'现在停手':'可以行动'
  $('status').style.color=tint
  $('stars').textContent='★'.repeat(best)+'☆'.repeat(3-best)
  $('skill').disabled=paused||over||!!shield||!charges
@@ -222,8 +264,8 @@ if(hard){
 }
 if(!got){
  const {x:a,y:b,reach:w}=bread
- for(let v of [b-30,b+5])r(a-w,v,w*2+1,3,Y)
- box(a-16,b-23,33,17,Y);label('A',a-8,b-11,D,11)
+ for(let v of [b-7,b+6])r(a-w,v,w*2+1,3,Y)
+ box(a-16,b-25,33,17,Y);label('A',a-8,b-11,D,11)
  box(a,b-19,13,10,'#e18a36');r(a+2,b-20,9,3,W);r(a+4,b-16,2,4,Y);r(a+8,b-16,2,4,Y)
 }
 if(p[1]<goal[1]){
@@ -236,6 +278,7 @@ if(shield){
  const ax=(3-shield)*160,ay=60+Math.sin(shield*5)*14
  for(let j=0;j<6;j++)r(ax+j*2,ay+j,13-j*2,1,W)
 }
+paintRoute()
 person(Math.round(x),Math.round(y),99,true)
 let cy=y-29+Math.round(Math.sin(performance.now()/200)*2)
 for(let i=0;i<5;i++)r(x-5+i,cy+i,11-2*i,1,Y)
@@ -251,8 +294,74 @@ function clearAt(a,b){
 const safe=()=>y>=286&&Math.abs(x-240)<=16
 const seated=()=>seats.some(([a,h],i)=>((i*17+Math.floor(i/10)*3)%13>=10||a===202&&h===175)&&Math.abs(a-x)<=14&&Math.abs(h-y)<=7)
 const keys=new Set(),dirs=['ArrowLeft','ArrowUp','ArrowDown','ArrowRight'],codes=[...dirs,'KeyA','KeyW','KeyS','KeyD']
-function press(k){if(!paused&&!over){keys.add(k);start=true;held=-1}}
+// Flood the walkable floor in 2px steps. Snap clicks on furniture to reachable floor.
+let route=[],destination='',mouseTask=-1
+function walkTo(u,v,name='目的地'){
+ if(paused||over||keys.size)return
+ route=[];held=-1;mouseTask=-1
+ const queue=[[x,y,-1]],seen=new Set()
+ let nearest=0,dist=Infinity
+ for(let i=0;i<queue.length;i++){
+  const [a,b]=queue[i],d=(a-u)**2+(b-v)**2
+  if(d<dist){dist=d;nearest=i}
+  if(d<=2)break
+  for(const [dx,dy] of [[2,0],[-2,0],[0,2],[0,-2]]){
+   const h=a+dx,k=b+dy,id=Math.round(k)*500+Math.round(h)
+   if(seen.has(id)||!clearAt(h,k))continue
+   seen.add(id);queue.push([h,k,i])
+  }
+ }
+ for(let i=nearest;i>0;i=queue[i][2])route.push(queue[i])
+ destination=name;start=true
+}
+function follow(dt){
+ let budget=dt*95
+ while(route.length&&budget>0){
+  const [a,b]=route.at(-1),d=Math.hypot(a-x,b-y)
+  if(d>budget){x+=(a-x)*budget/d;y+=(b-y)*budget/d;break}
+  x=a;y=b;budget-=d;route.pop()
+ }
+}
+function playSeat(){
+ if(!hard)return [202,175,'初始座位']
+ return secondHalf()?[202,209,'C 座']:[278,141,'B 座']
+}
+function toggle(i){
+ if(paused||over||keys.size||p[i]>=goal[i])return
+ if(held===i){release(i);mouseTask=-1;return}
+ if(!allowed(i)){
+  if(i)walkTo(...playSeat())
+  else walkTo(bread.x,bread.y,'A 取包')
+  return
+ }
+ route=[];hold(i);mouseTask=i
+}
+$('eat').onclick=()=>toggle(0)
+$('play').onclick=()=>toggle(1)
+$('roll').onclick=()=>{if(!signed)walkTo(202,175,'签到座位')}
+$('c').onclick=e=>{
+ const rect=$('c').getBoundingClientRect()
+ const u=(e.clientX-rect.left)*480/rect.width,v=(e.clientY-rect.top)*320/rect.height
+ const near=(a,b)=>Math.abs(u-a)<21&&v>=b-36&&v<=b+9
+ if(third&&!signed&&near(202,175))return walkTo(202,175,'签到座位')
+ if(hard&&!got&&near(bread.x,bread.y))return walkTo(bread.x,bread.y,'A 取包')
+ if(hard&&near(...playSeat()))return walkTo(...playSeat())
+ if(Math.abs(u-240)<20&&v>280)return walkTo(240,300,'安全区')
+ walkTo(u,v)
+}
+function paintRoute(){
+ if(route.length){
+  for(let i=0;i<route.length;i+=4){const [a,b]=route[i];box(a-2,b-2,5,5,M)}
+  const [a,b]=route[0];box(a-4,b-4,9,9,M);r(a-2,b-2,5,5,D)
+ }
+ if(held>=0){
+  box(x-15,y+3,31,6,D)
+  r(x-14,y+4,29*p[held]/goal[held],4,held?M:Y)
+ }
+}
+function press(k){if(!paused&&!over){route=[];mouseTask=-1;keys.add(k);start=true;held=-1}}
 function move(dt){
+ if(route.length)return follow(dt)
  const down=i=>Number(keys.has(dirs[i])||keys.has(codes[i+4]))
  let dx=down(3)-down(0),dy=down(2)-down(1)
  if(!dx&&!dy)return
@@ -267,16 +376,12 @@ Array.from($('pad').children).forEach((btn,i)=>{
  btn.onpointerdown=e=>{btn.setPointerCapture(e.pointerId);press(dirs[i])}
  btn.onlostpointercapture=()=>keys.delete(dirs[i])
 })
-function hold(i){if(!paused&&!over&&!keys.size&&p[i]<goal[i]&&allowed(i)){holdStart=t;held=i;start=true}}
-;['eat','play'].forEach((id,i)=>$(id).onpointerdown=e=>{e.target.setPointerCapture(e.pointerId);hold(i)})
-for(const [i,id] of ['eat','play'].entries()){
- $(id).onlostpointercapture=()=>release(i)
-}
-function pause(){if(over)return;keys.clear();paused=!paused;$('veil').hidden=!paused;held=-1;$('pause').textContent=paused?'继续':'暂停'}
+function hold(i){if(!paused&&!over&&!keys.size&&p[i]<goal[i]&&allowed(i)){route=[];mouseTask=-1;holdStart=t;held=i;start=true}}
+function pause(){if(over)return;route=[];keys.clear();paused=!paused;$('veil').hidden=!paused;held=-1;$('pause').textContent=paused?'继续':'暂停'}
 $('pause').onclick=pause
 onblur=()=>{if(start&&!paused)pause()}
 onkeydown=e=>{if(e.repeat)return;let k=e.code;if(k==='KeyF')distract();if(k==='KeyP')pause();if(codes.includes(k)){e.preventDefault();press(k)}if(k==='KeyE'||k==='KeyG')hold(+(k==='KeyG'))}
-onkeyup=e=>{keys.delete(e.code);if(['KeyE','KeyG'].includes(e.code))release(+(e.code==='KeyG'))}
+onkeyup=e=>{keys.delete(e.code);if(mouseTask!==held&&['KeyE','KeyG'].includes(e.code))release(+(e.code==='KeyG'))}
 function tick(dt){
 t+=dt
 move(dt)
@@ -287,7 +392,7 @@ if(calling()){
  if(t>=limit-28&&!signed){
  over=true;held=-1;$('end').hidden=false
  $('result').textContent='点名缺席！'
- $('summary').textContent='倒计时 40 至 28 秒期间，回到 ★ 松手站定 2 秒。'
+ $('summary').textContent='倒计时 40 至 28 秒期间，回到 ★ 停下站定 2 秒。'
  return
  }
 }
@@ -299,9 +404,9 @@ peak=Math.max(peak,risk)
 if(held>=0){p[held]+=dt;if(p[held]>=goal[held]){p[held]=goal[held];held=-1}}
 if(third&&held===1&&secondHalf()&&!atB()){p[1]=6;held=-1}
 let win=(!third||signed)&&p.every((v,i)=>v>=goal[i])
-if(risk>=100)finish(false,'被抓到了！','红灯时松手，或按 F 放纸飞机争取 3 秒。')
+if(risk>=100)finish(false,'被抓到了！','红灯时停止，或按 F 放纸飞机争取 3 秒。')
 else if(win)finish(true,'下课！完美摸鱼')
-else if(t>=limit)finish(false,'下课铃响了…','任务没做完。黄灯时精准松手可以补充纸飞机。')
+else if(t>=limit)finish(false,'下课铃响了…','任务没做完。黄灯时精准停手可以补充纸飞机。')
 }
 function frame(now){
 let dt=Math.min(.1,(now-last)/1000);last=now;if(start&&!paused&&!over)tick(dt)
@@ -310,22 +415,31 @@ let n=Math.ceil(limit-t);$('time').textContent=(n>=60?'01:':'00:')+String(Math.m
 $('percent').textContent=$('risk').style.width=Math.min(100,Math.floor(risk))+'%'
 let [f,s]=state()
 $('info').style.color=paused||safe()?M:[M,Y,R][Math.max(f,s)]
-$('info').innerHTML=paused?'已暂停 · 按 P 继续':'教授　'+['写板书','即将回头！','正在扫视'][f]+'<br>TA　　'+['改作业','准备巡查！','正在巡查'][s]+'<br>'+(shield?'干扰中 · 继续摸鱼':!start?'黄耳机是你 · 方向键移动':safe()?'柱后安全，可以偷吃':Math.max(f,s)===2?'快松手！警觉满了就被抓':f||s?'注意预警，准备松手':seated()?'已就座，可以摸鱼':'靠近空座可打游戏')
+$('info').innerHTML=paused?'已暂停 · 按 P 继续':'教授　'+['写板书','即将回头！','正在扫视'][f]+'<br>TA　　'+['改作业','准备巡查！','正在巡查'][s]+'<br>'+(shield?'干扰中 · 继续摸鱼':!start?'黄耳机是你 · 点击地面移动':safe()?'柱后安全，可以偷吃':Math.max(f,s)===2?'快停止！警觉满了就被抓':f||s?'注意预警，准备停手':seated()?'已就座，可以摸鱼':'靠近空座可打游戏')
 if(hard&&!paused){
- let hint=!got?'去左后排 A 拿菠萝包':p[0]<8?(safe()?'按住 E 偷吃':'随处按 E · 柱后安全'):atB()?'按住 G 开黑':'去右侧第二排 B'
- if(atB()&&p[1]<goal[1])hint='按住 G 开黑'
+ let hint=!got?'去左后排 A 拿菠萝包':p[0]<8?(safe()?'点击偷吃':'点击偷吃 · 柱后安全'):atB()?'点击开黑':'去右侧第二排 B'
+ if(atB()&&p[1]<goal[1])hint='点击开黑'
  if(third){
- $('roll').textContent=signed?'✓ 已签到':calling()?'点名！剩 '+Math.ceil(limit-28-t)+' 秒 · ★ 站定 '+Math.min(100,Math.floor(answer*50))+'%':'倒计时 40 秒时回 ★ 签到'
+ $('roll').textContent=signed?'✓ 已签到':calling()?'点名！剩 '+Math.ceil(limit-28-t)+' 秒 · ★ 站定 '+Math.min(100,Math.floor(answer*50))+'%':'倒计时 40 秒点此回 ★ 签到'
  $('roll').style.background=calling()?'#9c3549':'#493554'
  if(p[1]>=12)hint=!got?'去 A 取包':p[0]<8?'按 E 偷吃':signed?'任务完成':'等待点名，返回 ★'
- else if(got&&(secondHalf()||p[0]>=8))hint=atB()?'按住 G 开黑':secondHalf()?'换到左侧第四排 C':'去右侧第二排 B'
+ else if(got&&(secondHalf()||p[0]>=8))hint=atB()?'点击开黑':secondHalf()?'换到左侧第四排 C':'去右侧第二排 B'
  if(calling())hint=home()?'松开所有键，站定 2 秒':'快回左侧第三排 ★'
  }
- if(!shield&&!calling()&&!safe()&&Math.max(f,s)===2)hint=held>=0?'快松手！':'别摸鱼 · '+hint
+ if(!shield&&!calling()&&!safe()&&Math.max(f,s)===2)hint=held>=0?'快停止！':'巡查中 · 可以走动，先别摸鱼'
  $('info').innerHTML='教授　'+['讲课中','即将回头！','正在扫视'][f]+'<br>TA　　'+['过道巡逻','就在附近','进入红圈！'][s]+'<br>'+hint
 }
-;['a','b'].forEach((id,i)=>{let v=Math.floor(p[i]/goal[i]*100);$(id).textContent=v+'%';$(id+id).style.width=v+'%';let btn=$(i?'play':'eat');btn.disabled=v===100||!allowed(i);btn.className=held===i?'active':''})
+;['a','b'].forEach((id,i)=>{let v=Math.floor(p[i]/goal[i]*100);$(id).textContent=v+'%';$(id+id).style.width=v+'%';let btn=$(i?'play':'eat');btn.disabled=v===100||paused||over
+ const action=i?'开黑':'偷吃'
+ const text=v===100?'✓ 已完成':held===i?'■ 点击停止'+action:!allowed(i)?i?'去 '+playSeat()[2]:'去 A 取菠萝包':'▶ 点击'+action+'　'+(i?'G':'E')
+ if(btn.textContent!==text)btn.textContent=text
+ btn.className=held===i?'active':''})
 
+if(!paused&&!over){
+ const info=$('info')
+ const hint=route.length?'前往 '+destination+' · 点击其他位置改道':held>=0&&!shield&&!safe()&&Math.max(f,s)>0?'再点一次停止，或按 F 干扰':held>=0?'正在'+(held?'开黑':'偷吃')+' · 再点停止':null
+ if(hint&&(!calling()||held>=0))info.innerHTML=info.innerHTML.split('<br>').slice(0,2).join('<br>')+'<br>'+hint
+}
 updateHud()
 requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
