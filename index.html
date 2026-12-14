@@ -112,6 +112,9 @@ main{width:min(96vw,630px)}#collection{gap:6px;padding:5px 8px;display:grid;grid
  #tank{width:200px}#collection{margin-top:6px;padding:3px 10px;gap:9px}
  #score,#fish{font-size:14px}#meter{padding:5px}header h1{font-size:23px}
 }
+#meter{padding:8px;border-radius:6px;margin:6px 0;font-weight:900}
+#status{white-space:nowrap}
+@media(max-width:600px){#meter{padding:5px;font-size:10px}#meter i{min-width:14px}}
 </style>
 <main><header><div><small>HKU / ADMIRALTY　香港大学 · 金钟校区</small><h1>摸鱼事务所 <b>课堂篇</b></h1></div><b id=time>01:00</b><button hidden id=prev>‹ 1</button><button id=swap>第二关 ›</button><button id=audio>♫ 关</button><button id=pause>暂停</button></header>
 <div id=collection><canvas id=tank width=220 height=44></canvas><div><b id=fish></b><small id=unlock></small></div><span id=score></span><button id=friend></button></div>
@@ -178,12 +181,99 @@ const patrol=()=>84+Math.abs(154-(t*(third?43:32))%308)
 const atB=()=>secondHalf()?Math.abs(x-202)<=14&&Math.abs(y-209)<=7:Math.abs(x-278)<=14&&Math.abs(y-141)<=7
 const allowed=i=>hard?(i?atB():got):!i||seated()
 function watch(z){return z<5?0:z<6.5?1:2}
-function state(){
-if(hard){
- let d=Math.hypot(x-240,y-patrol()),z=t%(third?6:7)
- return [third?(z<3?0:z<3.9?1:2):z<3.6?0:z<4.6?1:2,d<=46?2:d<=75?1:0]
+// The pose, clock and detection logic all use the same phase boundaries.
+const phases=third?[3,3.9,6]:hard?[3.6,4.6,7]:[5,6.5,10]
+function professorClock(){
+ const z=t%phases[2],phase=z<phases[0]?0:z<phases[1]?1:2
+ const remaining=phases[phase]-z
+ return {phase,remaining,fraction:remaining/(phases[phase]-(phases[phase-1]||0))}
 }
-return [watch(t%10),watch((t+3)%9)]}
+function teacher(f){
+ const {remaining,fraction}=professorClock()
+ const lead=!f&&remaining<=.8
+ const hue=f===2?'#ff645d':f||lead?'#ffce45':'#76ebbe'
+ // Large chalkboard sign with a high-contrast countdown.
+ if(f||lead){
+  box(175,7,130,34,hue)
+  r(178,10,124,23,'#172738')
+  label(f===2?'教授正在扫视':f?'教授回头！':'教授准备转身',223,26,hue,12)
+  label((Math.ceil(remaining*10)/10).toFixed(1)+'s',284,26,W,11)
+  r(178,34,124,4,D);r(178,34,Math.ceil(124*(lead?remaining/.8:fraction)),4,hue)
+ }
+ // Navy blazer, silver hair, chalk hand, profile, then front-facing glasses.
+ box(228,53,25,16,'#394568')
+ r(235,54,11,7,W)
+ const left=f===1?232:229
+ box(left,40,23,17,'#625263')
+ r(left+3,38,16,4,'#716575')
+ r(left+2,43,19,3,'#a39aa4')
+ if(!f){
+  r(232,48,17,7,'#4a4053')
+  const lift=Math.round(2*Math.sin(t*12))
+  box(220,48+lift,11,9,'#394568');box(219,43+lift,7,8,'#ffc696')
+  r(218,40+lift,3,5,W)
+  r(211,37,Math.floor(t*10)%12+3,1,W)
+ }else if(f===1){
+  r(242,45,12,10,'#ffbe83');r(253,50,4,3,'#ffbe83')
+  box(247,46,9,7,'#cefaff');r(252,48,2,4,D)
+  r(262,39,4,10,Y);r(262,51,4,4,Y)
+ }else{
+  r(231,45,19,11,'#ffcd9a')
+  r(230,48,21,2,D)
+  for(const a of [230,242]){
+   box(a,46,9,8,'#f5feff')
+   r(a+3+Math.round(2*Math.sin(t*5)),48,3,5,D)
+  }
+  r(238,55,5,2,D)
+  for(const a of [219,258]){
+   box(a,40,5,11,R);box(a,52,5,5,R)
+  }
+ }
+}
+let lastCue=''
+function warningSignals(){
+ const [f,s]=state()
+ const covered=shield>0||safe(),danger=Math.max(f,s)
+ const level=covered?0:danger
+ const color=covered?'#94eaff':level===2?'#ff514d':level?'#ffcf40':M
+ const who=f===2&&s===2?'教授 + TA':s===2?'TA':f===2?'教授':f?'教授':s?'TA':'教授'
+ const cue=covered?'掩护中':level===2?who+' · 停手！':level?who+' · 准备停手':'可以行动'
+ if(cue!==lastCue){
+  if(start&&!paused&&!over&&level)ping(level===2?235:825)
+  lastCue=cue
+ }
+ $('c').style.outline=level?'4px solid '+color:'none'
+ $('c').style.outlineOffset='-4px'
+ $('meter').style.background=level===2?'#702534':level?'#534121':'#17383c'
+ $('status').style.color=color
+ $('status').textContent=paused?'暂停':covered?(shield?'掩护 '+shield.toFixed(1)+'s':'柱后安全'):cue
+ if(!level)return
+ // Always show the warning near the player, including when watching the rhythm bar.
+ const a=Math.max(32,Math.min(448,x)),b=y<105?y+13:y-46
+ if(level===2){
+  r(0,0,480,320,'#ff403013')
+  for(let row=0;row<13;row++){
+   r(0,row,480,1,'#ff45332a');r(0,319-row,480,1,'#ff45332a')
+  }
+ }
+ for(const side of [-1,1]){
+  const edge=x+side*13
+  r(edge,y-18,3,22,color)
+  r(edge-(side===1?5:0),y-18,8,3,color)
+  r(edge-(side===1?5:0),y+2,8,3,color)
+ }
+ if(t-popTime>=.85||level===2){
+  box(a-31,b,62,15,color)
+  label(level===2?(held>=0?'立即停手！':'别摸鱼'):'准备停手',a,b+11,D,10)
+ }
+}
+
+function state(){
+ const f=professorClock().phase
+ if(!hard)return [f,watch((t+3)%9)]
+ const d=Math.hypot(x-240,y-patrol())
+ return [f,d<=46?2:d<=75?1:0]
+}
 const stage=third?3:hard?2:1
 const recordKey='lecture-rush-'+stage
 let holdStart=0,charges=1,shield=0,peak=0,perfect=0,bonusUntil=0,earned=false
@@ -359,13 +449,10 @@ $('next').onclick=()=>location.hash=String(stage+1)
 $('veil').onclick=pause
 function updateHud(){
  const [f,s]=state()
- const period=third?6:hard?7:10
- const z=t%period
- const edges=third?[3,3.9,6]:hard?[3.6,4.6,7]:[5,6.5,10]
- const remaining=edges[f]-z
+ const {remaining,fraction}=professorClock()
  const tint=shield?'#cbb5ff':safe()?M:[M,Y,R][Math.max(f,s)]
- $('clock').textContent='教授 '+['回头前','扫视前','结束前'][f]+' '+remaining.toFixed(1)+'s'
- $('phase').style.width=100*remaining/(edges[f]-(edges[f-1]||0))+'%'
+ $('clock').textContent='教授 '+['写板书','转身中','扫视中'][f]+' '+(Math.ceil(remaining*10)/10).toFixed(1)+'s'
+ $('phase').style.width=100*fraction+'%'
  $('phase').style.background=[M,Y,R][f]
  $('status').textContent=paused?'暂停':shield?'干扰 '+shield.toFixed(1)+'s':safe()?'安全区':bonusUntil>t?'精准停手！':Math.max(f,s)===2?'停手！':f||s?'现在停手':'可以行动'
  $('status').style.color=tint
@@ -392,17 +479,11 @@ label('A/B TEST',332,19,W,8)
 for(let [a,h,k,l] of [[315,8,Y,'A'],[337,16,M,'B']]){r(a,40-h,9,h,k);label(l,a+14,40,W,7)}
 r(310,40,46,1,W)
 for(let a of [76,394]){box(a,10,10,22,'#504557');r(a+3,13,4,15,D)}
-person(240,65,2,true)
-r(233,52,15,1,'#15182c')
-for(let a of [234,241]){
- box(a,50,6,6,'#c1e9f0')
- r(a+1,51,2,1,'#fff')
- r(a+(prof?3:1),52,1,3,D)
-}
+teacher(prof)
 box(207,58,67,18,'#995043');r(209,59,63,5,'#f2bc79');label('HKU',240,73);box(216,51,14,10,'#536074')
 let tx=ta===0?395:352-(t+3)%9*9
 if(!hard)person(tx,69,1,true);box(373,63,45,13,'#b46b4b');label('TA',395,73)
-for(let [a,s,h] of [[240,prof,36],[tx,hard?0:ta,40]])if(s){box(a-10,h-12,21,12,s===1?Y:R);label(s===1?'?':'!!',a,h-3,D,10)}
+for(let [a,s,h] of [[tx,hard?0:ta,40]])if(s){box(a-10,h-12,21,12,s===1?Y:R);label(s===1?'?':'!!',a,h-3,D,10)}
 r(219,78,42,195,'#47516c')
 for(let j=0;j<11;j++){r(219,80+j*17,42,2,'#8990a1');r(223,81+j*17,3,1,Y);r(254,81+j*17,3,1,Y)}
 seats.forEach(([a,h],i)=>{
@@ -584,7 +665,7 @@ let n=Math.ceil(limit-t);$('time').textContent=(n>=60?'01:':'00:')+String(Math.m
 $('percent').textContent=$('risk').style.width=Math.min(100,Math.floor(risk))+'%'
 let [f,s]=state()
 $('info').style.color=paused||safe()?M:[M,Y,R][Math.max(f,s)]
-$('info').innerHTML=paused?'已暂停 · 按 P 继续':'教授　'+['写板书','即将回头！','正在扫视'][f]+'<br>TA　　'+['改作业','准备巡查！','正在巡查'][s]+'<br>'+(shield?'干扰中 · 继续摸鱼':!start?'黄耳机是你 · 点击地面移动':safe()?'柱后安全，可以偷吃':Math.max(f,s)===2?'快停止！警觉满了就被抓':f||s?'注意预警，准备停手':seated()?'已就座，可以摸鱼':'靠近空座可打游戏')
+$('info').innerHTML=paused?'已暂停 · 按 P 继续':'教授　'+['写板书','即将回头！','正在扫视'][f]+'<br>TA　　'+['改作业','准备巡查！','正在巡查'][s]+'<br>'+(shield?'干扰中 · 继续摸鱼':!start?'黄耳机是你 · 点击地面移动':safe()?'柱后安全，可以偷吃':Math.max(f,s)===2?'立即停手！警觉满了就被抓':f||s?'注意预警，准备停手':seated()?'已就座，可以摸鱼':'靠近空座可打游戏')
 if(hard&&!paused){
  let hint=!got?'去左后排 A 拿菠萝包':p[0]<8?(safe()?'点击偷吃':'点击偷吃 · 柱后安全'):atB()?'点击开黑':'去右侧第二排 B'
  if(atB()&&p[1]<goal[1])hint='点击开黑'
@@ -595,8 +676,8 @@ if(hard&&!paused){
  else if(got&&(secondHalf()||p[0]>=8))hint=atB()?'点击开黑':secondHalf()?'换到左侧第四排 C':'去右侧第二排 B'
  if(calling())hint=home()?'松开所有键，站定 2 秒':'快回左侧第三排 ★'
  }
- if(!shield&&!calling()&&!safe()&&Math.max(f,s)===2)hint=held>=0?'快停止！':'巡查中 · 可以走动，先别摸鱼'
- $('info').innerHTML='教授　'+['讲课中','即将回头！','正在扫视'][f]+'<br>TA　　'+['过道巡逻','就在附近','进入红圈！'][s]+'<br>'+hint
+ if(!shield&&!calling()&&!safe()&&Math.max(f,s)===2)hint=held>=0?'立即停手！':'巡查中 · 可以走动，先别摸鱼'
+ $('info').innerHTML='教授　'+['写板书','转身中！','正在扫视'][f]+'<br>TA　　'+['过道巡逻','就在附近','进入红圈！'][s]+'<br>'+hint
 }
 ;['a','b'].forEach((id,i)=>{let v=Math.floor(p[i]/goal[i]*100);$(id).textContent=v+'%';$(id+id).style.width=v+'%';let btn=$(i?'play':'eat');btn.disabled=v===100||paused||over
  const action=i?'开黑':'偷吃'
@@ -610,6 +691,7 @@ if(!paused&&!over){
  if(hint&&(!calling()||held>=0))info.innerHTML=info.innerHTML.split('<br>').slice(0,2).join('<br>')+'<br>'+hint
 }
 updateHud()
+warningSignals()
 requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
 </script></html>
