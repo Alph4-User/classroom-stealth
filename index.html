@@ -1,18 +1,55 @@
 <!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>摸鱼事务所 · 金钟课堂</title>
 <style>
 *{box-sizing:border-box;user-select:none}body{margin:0;background:repeating-linear-gradient(135deg,#181c32 0 10px,#1b2037 10px 12px);color:#fff3d6;font:bold 15px system-ui;display:grid;place-items:center;min-height:100dvh}main{width:min(96vw,1080px,143vh);padding:14px 0}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:9px}h1{font-size:clamp(20px,3vw,31px);margin:0;letter-spacing:2px}b{color:#ffd274}small{font: bold 13px monospace;color:#aeb9d9}section{display:grid;grid-template-columns:1fr 245px;gap:15px;margin:14px 0}article,aside{border:3px solid #101427;box-shadow:0 5px #0d1121;background:#2b3451;border-radius:8px;overflow:hidden}article{position:relative;align-self:center}canvas{width:100%;display:block;image-rendering:pixelated;cursor:pointer;touch-action:manipulation}aside{padding:15px;display:flex;flex-direction:column;justify-content:space-evenly;gap:10px}button{font:inherit;cursor:pointer;border:2px solid #16182d;border-radius:6px;color:#24243b;background:#ffd17b;padding:10px;box-shadow:0 3px #14182e;touch-action:none}button:active,.active{transform:translateY(3px);box-shadow:none;filter:brightness(1.15)}button:disabled{background:#83dbb1}i{display:block;background:#181f36;height:9px;margin-top:7px}em{display:block;height:100%;background:#72dfb1}#risk{background:#fd8075}#info{background:#181f36;padding:10px;font-size:14px;line-height:1.7;color:#8deac8}footer{font-size:13px;color:#c1cbe3}#end{position:absolute;inset:0;background:#10132bd9;text-align:center;padding-top:16%}#time{font:bold 26px monospace}header button{padding:6px 12px} @media(max-width:760px){section{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;padding:10px}#info,aside>div:first-child{grid-column:span 2}footer{flex-wrap:wrap}small{font-size:11px}}
-#pad{display:flex;gap:4px;grid-column:1/-1}#pad button{flex:1;background:#bcb0ff;padding:9px 0}canvas{cursor:default}</style>
+#pad{display:flex;gap:4px;grid-column:1/-1}#pad button{flex:1;background:#bcb0ff;padding:9px 0}canvas{cursor:default}body{background:radial-gradient(#343355 1px,transparent 1.4px) 0 0/16px 16px,#14152b}
+main{width:min(95vw,1200px,154vh)}
+header{gap:16px}header div{margin-right:auto}header small{letter-spacing:2px;color:#89edcd}
+h1{font-weight:950;text-shadow:2px 3px #090b1b}
+header button,#pad button{background:#383a60;color:#f6eeff;border-color:#101122}
+#time{font-size:30px;letter-spacing:1px}
+section{grid-template-columns:1fr 278px;gap:18px}
+article,aside{border:3px solid #545783;box-shadow:0 6px #090b1b;background:#252744;border-radius:12px}
+article{padding:6px;background:#343758}
+canvas{border-radius:5px}
+aside{padding:16px;gap:12px}
+#info{background:#15182f;border-radius:6px;font: bold 14px/1.6 system-ui;min-height:88px}
+#level{letter-spacing:1px}
+i{height:10px;border-radius:3px;overflow:hidden}
+em{background:repeating-linear-gradient(90deg,#75edbf 0 13px,#56cda9 13px 15px)}
+#bb{background:#8bcaff}
+#skill{background:#cbb5ff}#pad button{background:#414469}
+#skill:disabled,#eat:disabled,#play:disabled{background:#414462;color:#bec3db}
+#end:not([hidden]),#veil:not([hidden]){position:absolute;inset:0;background:#10132be8;display:grid;place-content:center;text-align:center;padding:12px}
+#summary{white-space:pre-line;line-height:1.7}
+#end button{margin:5px}
+#meter{display:flex;align-items:center;gap:12px;padding:10px 6px 5px;font:bold 13px monospace}
+#meter i{margin:0;flex:1}#meter em{transition:none}
+footer{gap:12px;flex-wrap:wrap;line-height:1.6}
+@media(max-width:900px){
+main{width:min(96vw,640px);padding:8px 0}
+header{gap:5px;flex-wrap:wrap}header small{display:none}header button{padding:6px;font-size:12px}h1{font-size:17px;letter-spacing:0}#time{font-size:18px}
+section{grid-template-columns:1fr;gap:10px;margin:10px 0}
+aside{display:grid;grid-template-columns:1fr 1fr;padding:9px;gap:7px;font-size:13px}
+aside>div:first-child,#info{grid-column:auto}#level{font-size:11px;letter-spacing:0}#stars{font-size:10px}
+#info{grid-column:1/-1;min-height:0;padding:5px;font-size:12px}
+#roll{grid-column:1/-1}
+#eat{grid-column:1;grid-row:5}#play{grid-column:2;grid-row:5}
+.task{grid-row:4}#skill{grid-column:1/-1;padding:8px}
+#meter{font-size:11px;padding:5px 2px 0;gap:5px}
+#pad button{padding:12px 0}#summary{font-size:13px;margin:6px}
+}
+</style>
 <main><header><div><small>HKU / ADMIRALTY　香港大学 · 金钟校区</small><h1>摸鱼事务所 <b>课堂篇</b></h1></div><b id=time>01:00</b><button hidden id=prev>‹ 1</button><button id=swap>第二关 ›</button><button id=pause>暂停</button></header>
-<section><article><canvas width=480 height=320 id=c></canvas><div hidden id=end><h1 id=result></h1><p id=summary></p><button onclick="location.reload()">再来一局 ↻</button></div></article>
-<aside><div><b id=level>LEVEL 01　｜　MSMK7025</b></div>
+<section><article><canvas width=480 height=320 id=c></canvas><div id=meter><span id=clock></span><i><em id=phase></em></i><span id=status></span></div><div hidden id=veil><h1>课间休息</h1><p>点击继续 · P</p></div><div hidden id=end><h1 id=result></h1><p id=summary></p><div><button onclick="location.reload()">重试 ↻</button><button hidden id=next>下一关 ›</button></div></div></article>
+<aside><div class=line><b id=level>LEVEL 01　｜　MSMK7025</b><b id=stars></b></div>
 <div><div class=line>警觉值<span id=percent></span></div><i><em id=risk></em></i></div>
 <div id=roll hidden style="background:#493554;color:#ffdb88;padding:7px;font-size:13px"></div><div id=info></div>
-<div><div class=line><span id=food>偷吃菠萝包</span> <small id=a></small></div><i><em id=aa></em></i></div>
+<div class=task><div class=line><span id=food>偷吃菠萝包</span> <small id=a></small></div><i><em id=aa></em></i></div>
 <button id=eat>按住偷吃　 E</button>
-<div><div class=line><span id=game>偷偷打游戏</span> <small id=b></small></div><i><em id=bb></em></i></div>
+<div class=task><div class=line><span id=game>偷偷打游戏</span> <small id=b></small></div><i><em id=bb></em></i></div>
 <button id=play style="background-color:#97caff">按住开黑　 G</button>
-<div id=pad><button>←</button><button>↑</button><button>↓</button><button>→</button></div></aside></section>
-<footer><span id=tips>WASD / 方向键移动 · 从桌端绕行 · 松手装听课 · 柱后安全，打游戏仅限座位</span> <span>首次操作开始计时　/　P 暂停</span></footer></main>
+<button id=skill></button><div id=pad><button>←</button><button>↑</button><button>↓</button><button>→</button></div></aside></section>
+<footer><span id=tips>WASD / 方向键移动 · 从桌端绕行 · 松手装听课 · 柱后安全，打游戏仅限座位</span> <span>首次操作开始 · P 暂停　｜　按住至少 0.35 秒，黄灯时松开 E / G 补充纸飞机（最多 2 架）· F 干扰教授和 TA</span></footer></main>
 <script>
 const $=id=>document.getElementById(id),g=$('c').getContext('2d'),D='#29243c',W='#fff3cf',M='#76ebbe',Y='#ffce55',R='#ff7664'
 function r(x,y,w,h,k){g.fillStyle=k;g.fillRect(Math.round(x),Math.round(y),w,h)}
@@ -71,6 +108,66 @@ if(hard){
  return [third?(z<3?0:z<3.9?1:2):z<3.6?0:z<4.6?1:2,d<=46?2:d<=75?1:0]
 }
 return [watch(t%10),watch((t+3)%9)]}
+const stage=third?3:hard?2:1
+const recordKey='lecture-rush-'+stage
+let holdStart=0,charges=1,shield=0,peak=0,perfect=0,bonusUntil=0,earned=false
+let best=0
+try{best=Number(localStorage.getItem(recordKey))||0}catch{}
+function distract(){
+ if(paused||over||!charges||shield>0)return
+ start=true
+ charges--
+ shield=3
+}
+$('skill').onclick=distract
+function release(i){
+ if(held!==i)return
+ held=-1
+ if(t-holdStart>=0.35&&!earned&&!safe()&&!shield&&Math.max(...state())===1){
+  earned=true
+  perfect++
+  charges=Math.min(2,charges+1)
+  bonusUntil=t+1
+ }
+}
+function finish(win,title,message){
+ over=true
+ held=-1
+ keys.clear()
+ $('end').hidden=false
+ $('result').textContent=title
+ $('next').hidden=!win||third
+ if(win){
+  const stars=1+Number(peak<50)+Number(t<=limit-10)
+  best=Math.max(best,stars)
+  try{localStorage.setItem(recordKey,best)}catch{}
+  message='★'.repeat(stars)+'☆'.repeat(3-stars)+'　用时 '+Math.ceil(t)+' 秒　精准松手 × '+perfect+
+   '\n峰值警觉 '+Math.floor(peak)+'%（低于 50% +★） · 提前 10 秒 +★'
+ }
+ $('summary').textContent=message
+}
+$('next').onclick=()=>location.hash=String(stage+1)
+$('veil').onclick=pause
+function updateHud(){
+ const [f,s]=state()
+ const period=third?6:hard?7:10
+ const z=t%period
+ const edges=third?[3,3.9,6]:hard?[3.6,4.6,7]:[5,6.5,10]
+ const remaining=edges[f]-z
+ const tint=shield?'#cbb5ff':safe()?M:[M,Y,R][Math.max(f,s)]
+ $('clock').textContent='教授 '+['回头前','扫视前','结束前'][f]+' '+remaining.toFixed(1)+'s'
+ $('phase').style.width=100*remaining/(edges[f]-(edges[f-1]||0))+'%'
+ $('phase').style.background=[M,Y,R][f]
+ $('status').textContent=paused?'暂停':shield?'干扰 '+shield.toFixed(1)+'s':safe()?'安全区':bonusUntil>t?'精准松手！':Math.max(f,s)===2?'松手！':f||s?'现在松手':'可以行动'
+ $('status').style.color=tint
+ $('stars').textContent='★'.repeat(best)+'☆'.repeat(3-best)
+ $('skill').disabled=paused||over||!!shield||!charges
+ $('skill').textContent=shield?'干扰中 · '+shield.toFixed(1)+'s':'F　纸飞机 · 干扰 3 秒　×'+charges
+ if(shield&&!paused){
+  $('info').style.color='#d6beff'
+
+ }
+}
 function draw(){
 let [prof,ta]=state()
 r(0,0,480,320,'#ad7860')
@@ -134,10 +231,15 @@ if(p[1]<goal[1]){
  r(a-14,b+4,29,3,k);box(a-10,b-35,21,15,k);label(l,a,b-23,D,11)
  }
 }
+if(shield){
+ g.strokeStyle='#dbc4ff';g.lineWidth=2;g.beginPath();g.arc(x,y-9,15,0,2*Math.PI);g.stroke()
+ const ax=(3-shield)*160,ay=60+Math.sin(shield*5)*14
+ for(let j=0;j<6;j++)r(ax+j*2,ay+j,13-j*2,1,W)
+}
 person(Math.round(x),Math.round(y),99,true)
 let cy=y-29+Math.round(Math.sin(performance.now()/200)*2)
 for(let i=0;i<5;i++)r(x-5+i,cy+i,11-2*i,1,Y)
-if(t-pickedAt<1.6){box(x-21,y-45,43,13,M);label('GET +1',x,y-35,D,9)}
+if(t<bonusUntil){box(x-23,y-45,47,13,Y);label('PERFECT',x,y-35,D,9)}else if(t-pickedAt<1.6){box(x-21,y-45,43,13,M);label('GET +1',x,y-35,D,9)}
 if(held===0){box(x+4,y-10,10,7,'#fa9635');r(x+6,y-10,6,2,Y)}
 if(held===1){box(x-6,y-8,13,8,'#68d6fd');r(x-4,y-5,8,2,W)}
 }
@@ -165,14 +267,16 @@ Array.from($('pad').children).forEach((btn,i)=>{
  btn.onpointerdown=e=>{btn.setPointerCapture(e.pointerId);press(dirs[i])}
  btn.onlostpointercapture=()=>keys.delete(dirs[i])
 })
-function hold(i){if(!paused&&!over&&!keys.size&&p[i]<goal[i]&&allowed(i)){held=i;start=true}}
+function hold(i){if(!paused&&!over&&!keys.size&&p[i]<goal[i]&&allowed(i)){holdStart=t;held=i;start=true}}
 ;['eat','play'].forEach((id,i)=>$(id).onpointerdown=e=>{e.target.setPointerCapture(e.pointerId);hold(i)})
-onpointerup=onpointercancel=()=>held=-1
-function pause(){if(over)return;keys.clear();paused=!paused;held=-1;$('pause').textContent=paused?'继续':'暂停'}
+for(const [i,id] of ['eat','play'].entries()){
+ $(id).onlostpointercapture=()=>release(i)
+}
+function pause(){if(over)return;keys.clear();paused=!paused;$('veil').hidden=!paused;held=-1;$('pause').textContent=paused?'继续':'暂停'}
 $('pause').onclick=pause
 onblur=()=>{if(start&&!paused)pause()}
-onkeydown=e=>{if(e.repeat)return;let k=e.code;if(k==='KeyP')pause();if(codes.includes(k)){e.preventDefault();press(k)}if(k==='KeyE'||k==='KeyG')hold(+(k==='KeyG'))}
-onkeyup=e=>{keys.delete(e.code);if(['KeyE','KeyG'].includes(e.code))held=-1}
+onkeydown=e=>{if(e.repeat)return;let k=e.code;if(k==='KeyF')distract();if(k==='KeyP')pause();if(codes.includes(k)){e.preventDefault();press(k)}if(k==='KeyE'||k==='KeyG')hold(+(k==='KeyG'))}
+onkeyup=e=>{keys.delete(e.code);if(['KeyE','KeyG'].includes(e.code))release(+(e.code==='KeyG'))}
 function tick(dt){
 t+=dt
 move(dt)
@@ -187,13 +291,17 @@ if(calling()){
  return
  }
 }
-let danger=state().includes(2)&&!safe()
+shield=Math.max(0,shield-dt)
+if(Math.max(...state())!==1)earned=false
+let danger=state().includes(2)&&!safe()&&!shield
 risk=Math.max(0,risk+dt*(held>=0&&danger?(hard?110:y<140?88:64):hard?-9:-13))
+peak=Math.max(peak,risk)
 if(held>=0){p[held]+=dt;if(p[held]>=goal[held]){p[held]=goal[held];held=-1}}
 if(third&&held===1&&secondHalf()&&!atB()){p[1]=6;held=-1}
 let win=(!third||signed)&&p.every((v,i)=>v>=goal[i])
-if(win||risk>=100||t>=limit){if(win&&risk<100&&!third)$('swap').textContent='下一关 ›'
-over=true;held=-1;$('end').hidden=false;$('result').textContent=risk>=100?'被点名了！':win?'下课！完美摸鱼':'下课铃响了…';$('summary').textContent=risk>=100?'「黄耳机那位，AI 推荐怎么影响点击率？」':win?'菠萝包吃完了，排位也赢了。用时 '+Math.ceil(t)+' 秒':'任务没做完，注意教授和 TA 的动向。'}
+if(risk>=100)finish(false,'被抓到了！','红灯时松手，或按 F 放纸飞机争取 3 秒。')
+else if(win)finish(true,'下课！完美摸鱼')
+else if(t>=limit)finish(false,'下课铃响了…','任务没做完。黄灯时精准松手可以补充纸飞机。')
 }
 function frame(now){
 let dt=Math.min(.1,(now-last)/1000);last=now;if(start&&!paused&&!over)tick(dt)
@@ -202,7 +310,7 @@ let n=Math.ceil(limit-t);$('time').textContent=(n>=60?'01:':'00:')+String(Math.m
 $('percent').textContent=$('risk').style.width=Math.min(100,Math.floor(risk))+'%'
 let [f,s]=state()
 $('info').style.color=paused||safe()?M:[M,Y,R][Math.max(f,s)]
-$('info').innerHTML=paused?'已暂停 · 按 P 继续':'教授　'+['写板书','即将回头！','正在扫视'][f]+'<br>TA　　'+['改作业','准备巡查！','正在巡查'][s]+'<br>'+(!start?'黄耳机是你 · 方向键移动':safe()?'柱后安全，可以偷吃':Math.max(f,s)===2?'快松手！警觉满了就被抓':f||s?'注意预警，准备松手':seated()?'已就座，可以摸鱼':'靠近空座可打游戏')
+$('info').innerHTML=paused?'已暂停 · 按 P 继续':'教授　'+['写板书','即将回头！','正在扫视'][f]+'<br>TA　　'+['改作业','准备巡查！','正在巡查'][s]+'<br>'+(shield?'干扰中 · 继续摸鱼':!start?'黄耳机是你 · 方向键移动':safe()?'柱后安全，可以偷吃':Math.max(f,s)===2?'快松手！警觉满了就被抓':f||s?'注意预警，准备松手':seated()?'已就座，可以摸鱼':'靠近空座可打游戏')
 if(hard&&!paused){
  let hint=!got?'去左后排 A 拿菠萝包':p[0]<8?(safe()?'按住 E 偷吃':'随处按 E · 柱后安全'):atB()?'按住 G 开黑':'去右侧第二排 B'
  if(atB()&&p[1]<goal[1])hint='按住 G 开黑'
@@ -213,11 +321,12 @@ if(hard&&!paused){
  else if(got&&(secondHalf()||p[0]>=8))hint=atB()?'按住 G 开黑':secondHalf()?'换到左侧第四排 C':'去右侧第二排 B'
  if(calling())hint=home()?'松开所有键，站定 2 秒':'快回左侧第三排 ★'
  }
- if(!calling()&&!safe()&&Math.max(f,s)===2)hint=held>=0?'快松手！':'别摸鱼 · '+hint
+ if(!shield&&!calling()&&!safe()&&Math.max(f,s)===2)hint=held>=0?'快松手！':'别摸鱼 · '+hint
  $('info').innerHTML='教授　'+['讲课中','即将回头！','正在扫视'][f]+'<br>TA　　'+['过道巡逻','就在附近','进入红圈！'][s]+'<br>'+hint
 }
 ;['a','b'].forEach((id,i)=>{let v=Math.floor(p[i]/goal[i]*100);$(id).textContent=v+'%';$(id+id).style.width=v+'%';let btn=$(i?'play':'eat');btn.disabled=v===100||!allowed(i);btn.className=held===i?'active':''})
 
+updateHud()
 requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
 </script></html>
